@@ -19,25 +19,46 @@ namespace Area23.At.Framework.Library.Static
 
         #region PIPE Constants
 
+        public const int CHAT_PORT = 7777;
+
         public const int PIPE_MAX_LEN = 8; // 0x10
         public const int PIPE_IMG_HEIGHT = 108;
-        public const int PIPE_IMG_WIDTH = 640;
-        public const int PIPE_IMG_WIDTH_OFFSET = 60;
-        public const int PIPE_REVERSE_FROM = 7; // 15
+        public const int PIPE_IMG_WIDTH = 640; // 960; 
+        public const int PIPE_IMG_WIDTH_OFFSET = 60; // 57;
+        public const int PIPE_REVERSE_FROM = 7; // 0xb;
+        public const int PIPE_KEY_HASH_LEN = 0x10; // 0x20;
         public const string PIPE_LAST_FILL = "PipeLastFill"; // "hash";
 
-        public const int PIPE_AUTO_MODULO_MAX = 0x1d;
-        public const int PIPE_STREAM_AUTO_MODULO_MAX = 0x28;
+
+        public static readonly string PIPE_USE_STREAMCIPHERS = "PipeUseStreamCiphers";
+        public static readonly string PIPE_LAST_OPERATION = "VoidSetHashClear";
+        public const int PIPE_SYMMCIPHER_AUTO_MODULO_MAX = 0x1d; // up to ZenMatrix 0x1c
+        public const int PIPE_STREAM_AUTO_MODULO_MAX = 0x28; // up to XSalsa20 = 0x27        
+        public const int PIPE_AEAD_AUTO_MODULO_MAX = 0x2e; // up to FF3_1_FPE = 0x2d
+        public const int PIPE_AUTO_MODULO_MAX = 0x31; // up to Matrix2 = 0x30,
+
         public const bool PIPE_BUILD_MULTI_SAME_CIPHERS = false;
+       
 
         #endregion PIPE Constants
 
         #region public const
 #pragma warning disable CA1707 // Identifiers should not contain underscores
 
+
         public const int BACKLOG = 8;
-        public const int CHAT_PORT = 7777;
-        public const int MAX_KEY_LEN = 4096;        
+        public const int MAX_KEY_LEN = 4096;
+
+
+        public static readonly byte[] GCM_MAC_BYTES = { (byte)0x1c, (byte)0x79, (byte)0x2d, (byte)0x3e, (byte)0x38, (byte)0x62 };
+        public static readonly string GCM_MAC = "1c:79:2d:3e:38:62".Replace(":", "");
+
+        public static readonly string CCM_MAC = "2a05:d012:209:ee00:91bd:3271:e0db:6c21".Replace(":", "");
+        public static readonly byte[] CCM_MAC_BYTES =
+        {
+            (byte)0x2a, (byte)0x05, (byte)0xd0, (byte)0x12, (byte)0x02, (byte)0x09, (byte)0xee, (byte)0x00,
+            (byte)0x91, (byte)0xbd, (byte)0x32, (byte)0x71, (byte)0xe0, (byte)0xdb, (byte)0x6c, (byte)0x21
+        };
         public const int MAX_SERVER_SOCKET_ADDRESSES = 16;
         public const int CLOSING_TIMEOUT = 6000;
         public const int MIN_SOCKET_BYTE_BUFFEER = 65536;       // 64 KB Buffer

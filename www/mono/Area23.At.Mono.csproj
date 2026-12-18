@@ -61,19 +61,19 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="OnBarcode.Barcode.BarcodeScanner, Version=10.3.1.202, Culture=neutral, PublicKeyToken=b8dd9d377826c510, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\OnBarcode.Barcode.Reader.10.3.1.29\lib\netstandard2.0\OnBarcode.Barcode.BarcodeScanner.dll</HintPath>
+      <HintPath>..\..\packages\OnBarcode.Barcode.Reader.10.3.1.45\lib\netstandard2.0\OnBarcode.Barcode.BarcodeScanner.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
-    <Reference Include="QRCoder, Version=1.8.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\QRCoder.1.8.0\lib\net40\QRCoder.dll</HintPath>
+    <Reference Include="QRCoder, Version=1.9.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\QRCoder.1.9.0\lib\net40\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Drawing.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\System.Drawing.Common.10.0.0\lib\net462\System.Drawing.Common.dll</HintPath>
+    <Reference Include="System.Drawing.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Drawing.Common.11.0.1\lib\net462\System.Drawing.Common.dll</HintPath>
     </Reference>
     <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
@@ -925,6 +925,7 @@
     <None Include="packages.config" />
     <Content Include="res\text\fortune.u8" />
     <Content Include="Qr\QrMaster.master" />
+    <None Include="Properties\PublishProfiles\area23.at_publish.pubxml" />
     <None Include="Properties\PublishProfiles\mono.area23.at_publish.pubxml" />
     <None Include="Properties\PublishProfiles\mono_area23_publish.pubxml" />
     <Content Include="res\gamez\fruitslotmachine\apple.xcf" />

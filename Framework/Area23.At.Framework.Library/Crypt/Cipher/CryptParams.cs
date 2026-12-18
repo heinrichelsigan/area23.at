@@ -6,6 +6,7 @@ using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Parameters;
 using System;
 using System.Text;
+using System.Windows.Controls;
 
 namespace Area23.At.Framework.Library.Crypt.Cipher
 {
@@ -80,6 +81,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
         #endregion Properties
 
+
         #region Constructors
 
         /// <summary>
@@ -153,6 +155,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         { }
 
         #endregion Constructors
+
 
         #region helper members
 
@@ -279,12 +282,12 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     break;
                 case CipherEnum.ZenMatrix:
                     SetBlockSizeKeyIvLen(16, 16, 16);
-                    BlockCipher = new ZenMatrix(Size);
+                    BlockCipher = new Block.ZenMatrix(Size);
                     break;
                 case CipherEnum.ZenMatrix2:
                     // throw new NotImplementedException("ZenMatrix2 IBlockCipher interface not implemented");)
                     SetBlockSizeKeyIvLen(256, 256, 256);
-                    BlockCipher = new ZenMatrix2();
+                    BlockCipher = new Block.ZenMatrix2();
                     break;
 
                 case CipherEnum.ChaCha:
@@ -327,6 +330,43 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.VmpcKsa3: // VmpcK 
                     StreamCipher = new VmpcKsa3Engine();
                     break;
+
+                case CipherEnum.AesCcm:
+                case CipherEnum.AesGcm:
+                case CipherEnum.Ascon:
+                case CipherEnum.AsconAead128:
+                    BlockCipher = new AesEngine();
+                    SetKeyIvLen(16, 16);
+                    break;
+
+                case CipherEnum.ChachaPoly:
+                    BlockCipher = new AesEngine();
+                    SetKeyIvLen(32, 12);
+                    break;
+
+                case CipherEnum.AesWrapPad:
+                case CipherEnum.AriaWrapPad:
+                    BlockCipher = new AesEngine();
+                    SetKeyIvLen(16, 4);
+                    break;
+
+
+                case CipherEnum.CamelliaWrap:
+                case CipherEnum.Des3Wrap:
+                case CipherEnum.RC2Wrap:
+                case CipherEnum.Rfc3211Wrap:
+                case CipherEnum.Rfc3394Wrap:
+                case CipherEnum.Rfc5649Wrap:
+                case CipherEnum.SeedWrap:
+                    BlockCipher = new AesEngine();
+                    SetKeyIvLen(16, 8);
+                    break;
+
+                case CipherEnum.DstuWrap:
+                    BlockCipher = new AesEngine();
+                    SetKeyIvLen(32, 16);
+                    break;
+
 
                 default:
                     BlockCipher = new Org.BouncyCastle.Crypto.Engines.AesEngine();

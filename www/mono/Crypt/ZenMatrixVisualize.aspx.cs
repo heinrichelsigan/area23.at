@@ -1,6 +1,7 @@
 ﻿using Area23.At.Framework.Library.Cqr;
 using Area23.At.Framework.Library.Crypt.Cipher;
-using Area23.At.Framework.Library.Crypt.Cipher.Symmetric;
+using Area23.At.Framework.Library.Crypt.Cipher.Block;
+using Area23.At.Framework.Library.Crypt.Cipher.Stream;
 using Area23.At.Framework.Library.Crypt.Hash;
 using Area23.At.Framework.Library.Static;
 using Area23.At.Framework.Library.Util;
@@ -11,6 +12,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Windows.Documents;
 
 
 namespace Area23.At.Mono.Crypt

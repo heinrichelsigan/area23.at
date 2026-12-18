@@ -1,5 +1,7 @@
 ﻿using Area23.At.Framework.Library.Crypt.EnDeCoding;
 using Area23.At.Framework.Library.Static;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -193,6 +195,43 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
         #endregion GetUserKeyBytes
+
+
+        public static ParamStruct GetKeyIvParams(ICipherParameters cipherParams) => GetKeyIvParams(cipherParams, 0, 0);
+
+        public static ParamStruct GetKeyIvParams(ICipherParameters cipherParams, int keyLen, int ivLen)
+        {
+            byte[] keyBytes = new byte[0];
+            byte[] ivBytes = new byte[0];
+            ParamStruct paramS = new ParamStruct();
+
+            if (cipherParams is KeyParameter)
+            {
+                keyBytes = ((KeyParameter)cipherParams).GetKey();
+                keyBytes = keyBytes == null || keyBytes.Length == 0 ? new byte[0] : keyBytes;
+                paramS = new ParamStruct(keyBytes);
+            }
+            if (cipherParams is ParametersWithIV)
+            {
+                if (((ParametersWithIV)cipherParams).Parameters is KeyParameter)
+                {
+                    keyBytes = ((KeyParameter)((ParametersWithIV)cipherParams).Parameters).GetKey();
+                    keyBytes = keyBytes == null || keyBytes.Length == 0 ? new byte[0] : keyBytes;
+                }
+
+                ivBytes = ((ParametersWithIV)cipherParams).GetIV();
+                ivBytes = ivBytes == null || ivBytes.Length == 0 ? new byte[0] : ivBytes;
+                paramS = new ParamStruct(keyBytes, keyLen, ivBytes, ivLen);
+            }
+
+            if (keyBytes.Length == 0 && ivBytes.Length == 0)
+                throw new ArgumentNullException("parameters",
+                    "KeyParameter and/or ParametersWithIV contain a null or empty key or iv.");
+
+
+            return paramS;
+        }
+
 
     }
 

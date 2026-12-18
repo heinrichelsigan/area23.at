@@ -49,6 +49,7 @@ namespace Area23.At.Mono.Crypt
                 {
                     Reset_TextBox_IV((string)Session[Constants.AES_ENVIROMENT_KEY]);
                 }
+                Session[Constants.PIPE_LAST_OPERATION] = "void";
                 SetBackgroundPicture("../res/img/crypt/AesImproveBG.gif", Color.Black);
             }
 
@@ -99,6 +100,7 @@ namespace Area23.At.Mono.Crypt
             this.TextBox_Key.Text = Constants.AUTHOR_EMAIL;
             this.TextBoxSource.Text = "";
             this.TextBoxDestionation.Text = "";
+            Session[Constants.PIPE_LAST_OPERATION] = "clear";
             ResetVisibleDivs();
 
             if ((Session[Constants.AES_ENVIROMENT_KEY] != null))
@@ -124,6 +126,7 @@ namespace Area23.At.Mono.Crypt
                 return;
             }
             uploadResult.Text = "";
+            Session[Constants.PIPE_LAST_OPERATION] = "void"; 
 
             foreach (string cryptName in Enum.GetNames(typeof(CipherEnum)))
             {
@@ -171,6 +174,7 @@ namespace Area23.At.Mono.Crypt
                     this.TextBox_Encryption.Text += c.ToString() + ";";
                 }
 
+                Session[Constants.PIPE_LAST_OPERATION] = "set";
                 ((EncodeMaster)(this.Master)).SetInfoMsg("CryptPipe set.", Severity.Info);
                 ((Area23)((this.Master).Master)).SetInfoMsg("CryptPipe set.", Severity.Info);
 
@@ -212,9 +216,35 @@ namespace Area23.At.Mono.Crypt
         }
 
 
+        protected void CheckBox_StreamCipher_CheckedChanged(object sender, EventArgs e)
+        {
+            Session[Constants.PIPE_USE_STREAMCIPHERS] = this.CheckBox_StreamCipher.Checked;
+            string lastAction = "void";
+
+            if ((Session[Constants.PIPE_LAST_OPERATION] != null) && !string.IsNullOrEmpty((string)Session[Constants.PIPE_LAST_OPERATION]))
+            {
+                lastAction = (string)Session[Constants.PIPE_LAST_OPERATION];
+            }
+            switch (lastAction)
+            {
+                case "set":
+                    Button_SetPipe_Click(sender, e);
+                    break;
+                case "hash":
+                    Button_HashPipe_Click(sender, e);
+                    break;
+                case "void":
+                case "clear":
+                default:
+                    break;
+            }
+        }
+
+
         protected void ImageButton_Delete_Click(object sender, EventArgs e)
         {
             TextBox_Encryption.Text = "";
+            Session[Constants.PIPE_LAST_OPERATION] = "void";
             ResetVisibleDivs();
             Reset_TextBox_IV(this.TextBox_Key.Text);
         }

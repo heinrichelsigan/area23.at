@@ -13,7 +13,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
     [DefaultValue("Aes")]
     public enum CipherEnum : byte
     {
-        Aes = 0x0,
+        Aes = 0x0, 
         BlowFish = 0x1,
         Camellia = 0x2,
         Cast6 = 0x3,
@@ -40,10 +40,11 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         Des = 0x17,
         Aria = 0x18,
         CamelliaLight = 0x19,
-        Dstu7624 = 0x1a,
+        Dstu7624 = 0x1a,        
         AesLight = 0x1b,
         ZenMatrix = 0x1c,
 
+        // StreamCipher
         Salsa20 = 0x1d,
         ChaCha = 0x1e,
         ChaCha7539 = 0x1f,
@@ -56,23 +57,48 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         XChaCha20 = 0x26,
         XSalsa20 = 0x27,
 
+        // AEADCipher
+        AesCcm = 0x28,
+        AesGcm = 0x29,
+        Ascon = 0x2a,
+        ChachaPoly = 0x2b,
+        
+        // WrapCipher
+        AesWrapPad = 0x2c,
+        Des3Wrap = 0x2d,
+        SeedWrap = 0x2e,
+        Rfc3394Wrap = 0x2f,
 
+        // non bc classical implemented algorithms
         Des3Net = 0x30,
         AesNet = 0x31,
         ZenMatrix2 = 0x32,
 
+        // several other wrap and few aead ciphers
+        CamelliaWrap = 0x33,
+        AriaWrapPad = 0x34,
+        DstuWrap = 0x35,
+        RC2Wrap = 0x36,
+
+        AsconAead128 = 0x37,
+        Rfc3211Wrap = 0x38,
+        Rfc5649Wrap = 0x39,
+
+        // Ff3_1Fpe = 0x3a, 
+
+        // asymmetric rsa cipher
         Rsa = 0x40
-        // Dsa = 0x41,
-        // DH = 0x42,
-        // Ecdsa = 0x43,
-        // Ed25519 = 0x44,
-        // Ed448 = 0x45,
-        // X25519 = 0x46,
-        // X448 = 0x47,
-        // GPG = 0x48
-
-
-        // Ascon = 0x1d
+        /*
+        // different asymmetric and key exchange algorithms
+        Dsa = 0x41,
+        DH = 0x42,
+        Ecdsa = 0x43,
+        Ed25519 = 0x44,
+        Ed448 = 0x45,
+        X25519 = 0x46,
+        X448 = 0x47,
+        GPG = 0x48
+        */
 
         // None = 0xff
 
@@ -84,7 +110,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
     /// </summary>
     public static class CipherEnumExtensions
     {
-        public static readonly string CipherExtensionString = "l23456AabCcDdEeFfgIJjlNRSsTtXrZz$%";
+        public static readonly string CipherExtensionString = "$02456789AaBbCcDdEefFGgHhIiJjLlMNnPRrSsTtUVvWwXxZ%";
 
         public static CipherEnum[] GetCipherTypes(bool symmetricOnly = true)
         {
@@ -113,9 +139,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
         /// <summary>
-        /// Extensions method for Enum <see cref="CipherEnum"/>
+        /// GetCipherChar extensions method for Enum <see cref="CipherEnum"/>
         /// gets a character for each Cipher Algorithm, that is used here
-        /// "$02456789AaBbCcDdEefFgHhIiJjLlNRrSsTtVvXx"
+        /// "$02456789AaBbCcDdEefFGgHhIiJjLlMNnPRrSsTtUVvWwXxXxZz"
         /// </summary>
         /// <param name="cipher">this <see cref="CipherEnum"/> extension</param>
         /// <returns>a <see cref="char"/>, that is a short name for the encryption</returns>
@@ -125,7 +151,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             {
                 case CipherEnum.Aes: return 'A';
                 case CipherEnum.AesLight: return 'L';
-                case CipherEnum.AesNet: return 'E';
                 case CipherEnum.Aria: return 'a';
 
                 case CipherEnum.BlowFish: return 'b';
@@ -140,7 +165,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
                 case CipherEnum.Des: return '$';
                 case CipherEnum.Des3: return 'D';
-                case CipherEnum.Des3Net: return 'e';
                 case CipherEnum.Dstu7624: return 'd';
 
                 case CipherEnum.Gost28147: return 'g';
@@ -163,7 +187,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.XTea: return 'X';
 
                 case CipherEnum.ZenMatrix: return 'z';
-                case CipherEnum.ZenMatrix2: return 'Z';
 
                 case CipherEnum.ChaCha: return '0';
                 case CipherEnum.ChaCha7539: return '7';
@@ -177,8 +200,34 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.Vmpc: return 'v';
                 case CipherEnum.VmpcKsa3: return 'V';
 
+                case CipherEnum.AesCcm: return 'M';
+                case CipherEnum.AesGcm: return 'G';
+                case CipherEnum.Ascon: return 'n';
+                case CipherEnum.ChachaPoly: return 'P';
+
+                case CipherEnum.AesWrapPad: return 'p';
+                case CipherEnum.Des3Wrap: return 'w';
+                case CipherEnum.SeedWrap: return 'W';
+                case CipherEnum.Rfc3394Wrap: return 'U';
+
+
+                case CipherEnum.ZenMatrix2: return 'Z';
+                case CipherEnum.AesNet: return 'E';
+                case CipherEnum.Des3Net: return 'e';
+
+                case CipherEnum.CamelliaWrap: return 'K';
+                case CipherEnum.AriaWrapPad: return 'k';
+                case CipherEnum.DstuWrap: return 'O';
+                case CipherEnum.RC2Wrap: return 'o';
+
+                case CipherEnum.Rfc3211Wrap: return 'x';
+                case CipherEnum.Rfc5649Wrap: return 'X';
+                case CipherEnum.AsconAead128: return 'Y';
+                // case CipherEnum.Ff3_1Fpe:    return 'y';
+
+
                 case CipherEnum.Rsa: return '%';
-                // case CipherEnum.DH: return '!';
+                // case CipherEnum.DH: return '-';
 
                 default: break;
             }
@@ -191,6 +240,67 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             string s = cipher.ToString("x:2") + " " + cipher.GetCipherChar() + "\t" + cipher.ToString();
             return s;
         }
+
+
+        public static bool IsSymmBlockCipher(this CipherEnum cipher) => ((int)cipher < 0x1d);
+
+        public static bool IsStreamCipher(this CipherEnum cipher)
+        {
+            switch (cipher)
+            {
+                case CipherEnum.ChaCha:
+                case CipherEnum.ChaCha7539:
+                case CipherEnum.Salsa20:
+                case CipherEnum.XChaCha20:
+                case CipherEnum.XSalsa20:
+                case CipherEnum.HC128:
+                case CipherEnum.HC256:
+                case CipherEnum.Isaac:
+                case CipherEnum.RC4:
+                case CipherEnum.Vmpc:
+                case CipherEnum.VmpcKsa3:
+                    return true;
+            }
+            return false;
+        }
+
+
+        public static bool IsAeadCipher(this CipherEnum cipher)
+        {
+            switch (cipher)
+            {
+                case CipherEnum.AesCcm:
+                case CipherEnum.AesGcm:
+                case CipherEnum.Ascon:
+                case CipherEnum.AsconAead128:
+                case CipherEnum.ChachaPoly:
+                    // case CipherEnum.Ff3_1Fpe:
+                    return true;
+            }
+            return false;
+        }
+
+
+        public static bool IsWrapCipher(this CipherEnum cipher)
+        {
+            switch (cipher)
+            {
+                case CipherEnum.AesWrapPad:
+                case CipherEnum.AriaWrapPad:
+                case CipherEnum.CamelliaWrap:
+                case CipherEnum.Des3Wrap:
+                case CipherEnum.DstuWrap:
+                case CipherEnum.RC2Wrap:
+                case CipherEnum.Rfc3211Wrap:
+                case CipherEnum.Rfc3394Wrap:
+                case CipherEnum.Rfc5649Wrap:
+                case CipherEnum.SeedWrap:
+                    return true;
+            }
+
+            return false;
+        }
+
 
         /// <summary>
         /// parses pipe semicolon separated pipe string to CipherList

@@ -61,11 +61,171 @@ namespace Area23.At.Framework.Library.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow0 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow0", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow1 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow2 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow3 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow4 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow5 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow6 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow6", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AeadArrow7 {
+            get {
+                object obj = ResourceManager.GetObject("AeadArrow7", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Area23.At.Framework.Library.
         /// </summary>
         internal static string app_name {
             get {
                 return ResourceManager.GetString("app_name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_0 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_0", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_1 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_2 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_3 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_4 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_5 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_6 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_6", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Composed_Right_7 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Composed_Right_7", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -222,6 +382,86 @@ namespace Area23.At.Framework.Library.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_0 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_0", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_1 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_2 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_3 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_4 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_5 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_6 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_6", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_Sharp_Right_7 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow_Sharp_Right_7", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Blank_640x108 {
             get {
                 object obj = ResourceManager.GetObject("Blank_640x108", resourceCulture);
@@ -235,6 +475,16 @@ namespace Area23.At.Framework.Library.Properties {
         internal static System.Drawing.Bitmap BlankDecrypt_640x108 {
             get {
                 object obj = ResourceManager.GetObject("BlankDecrypt_640x108", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap BlankDecrypt_920x108 {
+            get {
+                object obj = ResourceManager.GetObject("BlankDecrypt_920x108", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -265,6 +515,16 @@ namespace Area23.At.Framework.Library.Properties {
         internal static System.Drawing.Bitmap BlankEncrypt_640x96 {
             get {
                 object obj = ResourceManager.GetObject("BlankEncrypt_640x96", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap BlankEncrypt_920x108 {
+            get {
+                object obj = ResourceManager.GetObject("BlankEncrypt_920x108", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -329,6 +589,116 @@ namespace Area23.At.Framework.Library.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_encrypted {
+            get {
+                object obj = ResourceManager.GetObject("file_encrypted", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_encrypted_broken {
+            get {
+                object obj = ResourceManager.GetObject("file_encrypted_broken", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_encrypted2 {
+            get {
+                object obj = ResourceManager.GetObject("file_encrypted2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_excel {
+            get {
+                object obj = ResourceManager.GetObject("file_excel", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_pdf {
+            get {
+                object obj = ResourceManager.GetObject("file_pdf", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_powerpoint {
+            get {
+                object obj = ResourceManager.GetObject("file_powerpoint", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_word {
+            get {
+                object obj = ResourceManager.GetObject("file_word", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_zip {
+            get {
+                object obj = ResourceManager.GetObject("file_zip", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap filesymbol {
+            get {
+                object obj = ResourceManager.GetObject("filesymbol", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  
+        ///Debian Hint #1: You can report a bug in a package with the &apos;reportbug&apos; command,
+        ///which is available in the reportbug package, either from the command-line or
+        ///with the new graphical frontend (available running &apos;reportbug --ui gtk&apos; or in
+        ///the menu).
+        ///%
+        ///Debian Hint #2: You can use &apos;dpkg-reconfigure &lt;package&gt;&apos; to change the
+        ///answers you gave to the questions asked when you first installed a package.
+        ///The &apos;configure-debian&apos; package provides a unified front end for doing this,
+        ///as well.
+        ///%
+        ///Debian Hint #4: Y [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string fortune_u8 {
+            get {
+                return ResourceManager.GetString("fortune_u8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to %
         /// There was once a programmer who was attached to the court of the
         ///warlord of Wu.  The warlord asked the programmer: &quot;Which is easier to design:
@@ -356,13 +726,7 @@ namespace Area23.At.Framework.Library.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;h1&gt;Area23.At.Framework.Library&lt;/h1&gt;
-        ///&lt;p&gt;C# .Net Samples for apache2 mod_mono
-        ///by Heinrich Elsigan (&lt;a href=&quot;mailto:he@area23.at&quot;&gt;heinrich.elsigan@area23.at&lt;/a&gt;).
-        ///&lt;/p&gt;
-        ///&lt;hr /&gt;
-        ///Code is open source under GPL 3 and publicly accessible via &lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot;&gt;GitHub&lt;/a&gt; repository &lt;a href=&quot;https://github.com/heinrichelsigan/area23.at/&quot; target=&quot;_blank&quot;&gt;github.com/heinrichelsigan/area23.at&lt;/a&gt;.
-        ///&lt;br /&gt;.
+        ///   Looks up a localized string similar to https://cqrxs.io/help/.
         /// </summary>
         internal static string help_text {
             get {
@@ -544,6 +908,96 @@ namespace Area23.At.Framework.Library.Properties {
         internal static string wiki_uri {
             get {
                 return ResourceManager.GetString("wiki_uri", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow0 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow0", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow1 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow2 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow3 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow4 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow5 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow6 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow6", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapArrow7 {
+            get {
+                object obj = ResourceManager.GetObject("WrapArrow7", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WrapKeyRfc3394 {
+            get {
+                object obj = ResourceManager.GetObject("WrapKeyRfc3394", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
     }

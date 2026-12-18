@@ -63,21 +63,11 @@
 		    <add key="BaseAppPathUnix" value="/net/" />
 	-->
 
-		<!-- https://paris.cqrxs.eu/net/ -->
-		<!-- 
-			<add key="OS" value="Linux" />
-			<add key="ServerIPv4" value="13.36.230.250" />
-			<add key="ServerIPv6" value="2a05:d012:209:ee00:1f92:eb73:9221:78bb" />
-			<add key="AppUrl" value="https://paris.cqrxs.eu/net/" />
-		    <add key="AppDir" value="net" />
-		    <add key="AppDirPathUnix" value="/var/www/net" />
-		    <add key="BaseAppPathUnix" value="/net/" />
-	-->
-
+	
 		<!-- https://cqrxs.eu/net/ -->
 		<!--
 			<add key="OS" value="Linux" />
-            <add key="ServerIPv4" value="187.33.147.226" />            
+            <add key="ServerIPv4" value="187.33.147.226" />      
             <add key="AppUrl" value="https://cqrxs.eu/net/" />			
 			<add key="AppDir" value="net" />
 		    <add key="AppDirPathUnix" value="/var/www/net/"/>
@@ -115,57 +105,70 @@
 	</system.webServer>
 	<runtime>
 		<assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+
 			<dependentAssembly>
 				<assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-10.0.0.11" newVersion="10.0.0.11" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="Microsoft.Extensions.Logging.Abstractions" publicKeyToken="adb9793829ddae60" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-10.0.11.0" newVersion="10.0.11.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Numerics.Vectors" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.1.6.0" newVersion="4.1.6.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Buffers" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Threading.Tasks.Extensions" publicKeyToken="CC7B13FFCD2DDD51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.2.0.1" newVersion="4.2.0.1" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.0.5.0" newVersion="4.0.5.0" />
-			</dependentAssembly>>
+			</dependentAssembly>&gt;
+
 			<dependentAssembly>
 				<assemblyIdentity name="QRCoder" culture="neutral" publicKeyToken="c4ed5b9ae8358a28" />
 				<bindingRedirect oldVersion="0.0.0.0-1.8.0.0" newVersion="1.8.0.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.0.4.1" newVersion="4.0.4.1" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Threading.Tasks.Extensions" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-4.2.4.0" newVersion="4.2.4.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-10.0.0.11" newVersion="10.0.0.11" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="Microsoft.Extensions.DependencyInjection.Abstractions" publicKeyToken="adb9793829ddae60" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-10.0.11.0" newVersion="10.0.11.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
 				<bindingRedirect oldVersion="0.0.0.0-10.0.11.0" newVersion="10.0.11.0" />
 			</dependentAssembly>
+
 			<dependentAssembly>
 				<assemblyIdentity name="System.Drawing.Common" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
-				<bindingRedirect oldVersion="0.0.0.0-10.0.0.0" newVersion="10.0.0.0" />
+				<bindingRedirect oldVersion="0.0.0.0-11.0.0.0" newVersion="11.0.0.0" />
 			</dependentAssembly>
 		</assemblyBinding>
 	</runtime>

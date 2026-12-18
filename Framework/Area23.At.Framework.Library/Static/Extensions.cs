@@ -419,11 +419,37 @@ namespace Area23.At.Framework.Library.Static
         }
 
 
-        public static byte[] FillWithZeros(this byte[] bytes, int length = 32)
+
+        public static byte[] SetAllZeros(this byte[] bytes, int length = 32)
         {
             Span<byte> span = new Span<byte>(bytes, 0, length);
             return span.ToArray();
         }
+
+
+        /// <summary>
+        /// FillWithZeros
+        /// </summary>
+        /// <param name="bytes"></param>
+        /// <param name="length"></param>
+        /// <returns></returns>
+        public static byte[] FillWithZeros(this byte[] bytes, int length = 32)
+        {
+            byte[] outBytes = new byte[length];
+            if (bytes == null || bytes.Length == 0)
+                return (outBytes.SetAllZeros(length));
+            while (bytes.Length < length)
+            {
+                int deltalen = length - bytes.Length;
+                byte[] deltaBytes = new byte[deltalen];
+                deltaBytes = deltaBytes.SetAllZeros(deltalen);
+                bytes = bytes.TarBytes(deltaBytes);
+            }
+            System.Array.Copy(bytes, outBytes, length);
+
+            return outBytes;
+        }
+
 
         public static bool IsNullByteArray(this byte[] bytes)
         {
@@ -436,22 +462,7 @@ namespace Area23.At.Framework.Library.Static
             return true;
         }
 
-        public static byte[] StretchCutToLength(this byte[] bytes, int length)
-        {
-            byte[] outBytes = new byte[length];
-            if (bytes == null || bytes.Length == 0)
-                return (outBytes.FillWithZeros(length));
-            while (bytes.Length < length)
-            {
-                int deltalen = length - bytes.Length;
-                byte[] deltaBytes = new byte[deltalen];
-                deltaBytes = deltaBytes.FillWithZeros(deltalen);
-                bytes = bytes.TarBytes(deltaBytes);
-            }
-            System.Array.Copy(bytes, outBytes, length);
-
-            return outBytes;
-        }
+        public static byte[] StretchCutToLength(this byte[] bytes, int length) => bytes.FillWithZeros(length);
 
         #endregion byte_array_extensions
 
