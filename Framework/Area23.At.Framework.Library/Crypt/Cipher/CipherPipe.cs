@@ -1198,22 +1198,22 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(gifStartImage))
             {
 
-                Color gcol = ColorTranslator.FromHtml("#a0b0a0");
+                Color gcol = ColorTranslator.FromHtml("#90d0a0");
                 string gString = this.CipherBytesString;
                 Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush gBrush = new SolidBrush(gcol);
-                float gx = 10;
-                float gy = 78F;
+                float gx = 2;
+                float gy = 82F;
                 StringFormat gFormat = new StringFormat();
                 gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                 g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
 
-                Color scol = ColorTranslator.FromHtml("#80a090");
+                Color scol = ColorTranslator.FromHtml("#80a070");
                 string sString = this.PipeString;
                 Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush sBrush = new SolidBrush(scol);
-                float sx = 469;
+                float sx = 504;
                 float sy = 2F;
                 StringFormat sFormat = new StringFormat();
                 sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
@@ -1334,8 +1334,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 string gString = this.CipherBytesString;
                 Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush gBrush = new SolidBrush(gcol);
-                float gx = 10;
-                float gy = 78F;
+                float gx = 2F;
+                float gy = 81F;
                 StringFormat gFormat = new StringFormat();
                 gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                 g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
@@ -1345,8 +1345,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 string sString = this.PipeString;
                 Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush sBrush = new SolidBrush(scol);
-                float sx = 469;
-                float sy = 2F;
+                float sx = 510; 
+                float sy = 1F;
                 StringFormat sFormat = new StringFormat();
                 sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
                 g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
