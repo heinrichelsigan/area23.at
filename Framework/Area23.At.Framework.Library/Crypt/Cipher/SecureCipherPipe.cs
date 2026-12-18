@@ -173,7 +173,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
             includeStremCiphers = otherCiphers;
             int modulo = (otherCiphers) ?
                 Constants.PIPE_STREAM_AUTO_MODULO_MAX :
-                Constants.PIPE_AUTO_MODULO_MAX;
+                Constants.PIPE_SYMMCIPHER_AUTO_MODULO_MAX;
 
             List<CipherEnum> pipeList = new List<CipherEnum>();
             HashSet<byte> hashBytes = new HashSet<byte>();

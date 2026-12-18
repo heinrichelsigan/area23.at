@@ -20,7 +20,7 @@ namespace Area23.At.Mono.Controls
             {
                 this.RadioButtonList_Hash.DataSource = KeyHash_Extensions.GetHashTypes();
                 this.RadioButtonList_Hash.DataBind();
-                this.RadioButtonList_Hash.SelectedValue = KeyHash.Empty.ToString();
+                this.RadioButtonList_Hash.SelectedValue = KeyHash.Hex.ToString();
             }
         }
         

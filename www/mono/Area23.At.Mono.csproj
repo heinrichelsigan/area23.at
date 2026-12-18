@@ -932,6 +932,7 @@
     <Content Include="res\gamez\fruitslotmachine\cherry.xcf" />
     <Content Include="res\gamez\fruitslotmachine\melon.xcf" />
     <Content Include="res\gamez\fruitslotmachine\orange.xcf" />
+    <None Include="Properties\PublishProfiles\www_publish.pubxml" />
     <None Include="res\img\transparent.xcf" />
     <Content Include="Unix\UnixMaster.master" />
     <Content Include="res\bin\bccmd.sh" />

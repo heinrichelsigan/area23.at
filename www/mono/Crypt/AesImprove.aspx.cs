@@ -166,9 +166,11 @@ namespace Area23.At.Mono.Crypt
             {
                 Reset_TextBox_IV(this.TextBox_Key.Text);
                 key = TextBox_Key.Text;
+                bool useStreamCipher = this.CheckBox_StreamCipher.Checked;
 
                 this.TextBox_Encryption.Text = string.Empty;
-                cipherPipe = new SecureCipherPipe(key, cmode2);
+
+                cipherPipe = new SecureCipherPipe(key, cmode2, useStreamCipher);
                 foreach (CipherEnum c in cipherPipe.InPipe)
                 {
                     this.TextBox_Encryption.Text += c.ToString() + ";";
@@ -197,9 +199,9 @@ namespace Area23.At.Mono.Crypt
                 Reset_TextBox_IV(this.TextBox_Key.Text);
                 key = TextBox_Key.Text;
                 hash = KeyHash.Whirlpool.Hash(KeyHash.SCrypt.Hash(key));
+                bool useStreamCipher = this.CheckBox_StreamCipher.Checked;
 
-                
-                cipherPipe = new SecureCipherPipe(hash, cmode2);
+                cipherPipe = new SecureCipherPipe(hash, cmode2, useStreamCipher);
                 this.TextBox_Encryption.Text = string.Empty;
                 foreach (CipherEnum cipher in cipherPipe.InPipe)
                 {

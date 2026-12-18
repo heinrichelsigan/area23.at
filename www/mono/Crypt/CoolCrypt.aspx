@@ -92,7 +92,7 @@
                         OnClick="Button_HashPipe_Click" ToolTip="hash symmetric cipher pipeline" style="width: 68px; min-width: 60px; max-width: 72px" />
                     <asp:CheckBox ID="CheckBox_StreamCipher" runat="server" ClientIDMode="Static" 
                         Text="use StreamCiphers too for pipe" ToolTip="Uses both BlockCiphers and StreamCiphers to build the the pipe on Set and on Hash"  
-                        Checked="false"  AutoPostBack="true" OnCheckedChanged="CheckBox_StreamCipher_CheckedChanged" />
+                        Visible="true" Checked="false"  AutoPostBack="true" OnCheckedChanged="CheckBox_StreamCipher_CheckedChanged" />
                 </span>
             </div>
             
