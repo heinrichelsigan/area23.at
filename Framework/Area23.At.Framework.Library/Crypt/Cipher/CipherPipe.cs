@@ -16,10 +16,11 @@ using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Windows.Documents;
 
 namespace Area23.At.Framework.Library.Crypt.Cipher
 {
-    
+
     /// <summary>
     /// Provides a simple crypt pipe for <see cref="CipherEnum"/>
     /// </summary>
@@ -104,6 +105,35 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 string miniPipeExt = (kHash.GetExtension() + zType.GetZipTypeExtension() + miniPipe + encodeType.GetEnCodingExtension());
                 return miniPipeExt;
             }
+        }
+
+        public virtual string CipherBytesString
+        {
+            get
+            {
+                string byteString = "";
+                int ii = 0;
+                foreach (byte b in PipeCipherBytes)
+                {
+                    byteString += ((++ii) > 1) ? ":" : "";
+                    byteString += String.Format("{0:x2}", b);
+                }
+
+                return byteString;
+            }
+        }
+
+        public virtual byte[] PipeCipherBytes
+        {  
+            get
+            {
+                byte[] hexBytes = new byte[8];
+                for (int wc = 0; wc  < InPipe.Length; wc++)
+                {
+                    hexBytes[wc] = (byte)(InPipe[wc]);                   
+                }
+                return hexBytes.FillWithZeros(8);
+            } 
         }
 
 #if STAGE_DICT_PIPE_DBG
@@ -254,8 +284,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     CipherEnum cipherEnm = CipherEnumExtensions.ByteCipherDict[cb];
                     pipeList.Add(cipherEnm);
 
-                    if (!Constants.NOLog)
-                        Console.Out.WriteLine("keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm);
+                    Util.Area23Log.LogOriginMsg("SecureCipherPipe",
+                        "keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm, 2);
                 }
             }
 
@@ -1064,7 +1094,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     ximage = new Bitmap(Properties.Resource.block_arrow_right_zip, new Size(64, 64));
                     g.DrawImage(ximage, new System.Drawing.Rectangle(0, 20, w, 64));
                     string drawString = this.ZType.ToString();
-                    Font drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Bold);
+                    Font drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Bold);
                     SolidBrush drawBrush = new SolidBrush(ColorTranslator.FromHtml("#df0fef"));
                     float x = offset + 1.0F;
                     float y = 82.5F;
@@ -1113,7 +1143,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 {
                     Color color = (i < 5) ? ColorTranslator.FromHtml("#0000ee") : ColorTranslator.FromHtml("#0000dd");
                     string drawString = this.InPipe[i].ToString();
-                    Font drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
+                    Font drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Regular);
                     SolidBrush drawBrush = new SolidBrush(color);
                     float x = offset;
                     float y = 2F + ((i % 4) * 23.0F);
@@ -1128,7 +1158,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                         case 6: x = offset - 3.5F; y = 2F; break;
                         case 7:
                             x = offset - 4.0F; y = 76F;
-                            drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Bold); break;
+                            drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Bold); break;
                         default: y = 1F + ((i % 4) * 23.0F); break;
                     }
                     StringFormat drawFormat = new StringFormat();
@@ -1159,6 +1189,33 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 }
                 bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
                 gifStartImage = new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT);
+            }
+
+
+            using (System.Drawing.Graphics gs = System.Drawing.Graphics.FromImage(mergeimg))
+            {
+
+                Color gcol = ColorTranslator.FromHtml("#a0b0a0");
+                string gString = this.CipherBytesString;
+                Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                SolidBrush gBrush = new SolidBrush(gcol);
+                float gx = 10;
+                float gy = 78F;
+                StringFormat gFormat = new StringFormat();
+                gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gs.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
+
+
+                Color scol = ColorTranslator.FromHtml("#80a090");
+                string sString = this.PipeString;
+                Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                SolidBrush sBrush = new SolidBrush(scol);
+                float sx = 469;
+                float sy = 2F;
+                StringFormat sFormat = new StringFormat();
+                sFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gs.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
+
             }
 
             #region commented out animated gif encoder
@@ -1270,6 +1327,34 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     offset += w;
                 }
             }
+
+
+            using (System.Drawing.Graphics gs = System.Drawing.Graphics.FromImage(mergeimg))
+            {
+
+                Color gcol = ColorTranslator.FromHtml("#a0b0a0");
+                string gString = this.CipherBytesString;
+                Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                SolidBrush gBrush = new SolidBrush(gcol);
+                float gx = 10;
+                float gy = 78F;
+                StringFormat gFormat = new StringFormat();
+                gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gs.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
+
+
+                Color scol = ColorTranslator.FromHtml("#80a090");
+                string sString = this.PipeString;
+                Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                SolidBrush sBrush = new SolidBrush(scol);
+                float sx = 469;
+                float sy = 2F;
+                StringFormat sFormat = new StringFormat();
+                sFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gs.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
+
+            }
+
 
             return mergeimg;
         }

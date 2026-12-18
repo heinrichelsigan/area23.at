@@ -195,8 +195,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     CipherEnum cipherEnm = CipherEnumExtensions.ByteCipherDict[cb];
                     pipeList.Add(cipherEnm);
 
-                    if (!Constants.NOLog)
-                        Console.Out.WriteLine("keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm);
+                    Util.Area23Log.LogOriginMsg("SecureCipherPipe",
+                        "keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm, 2);
                     j++;
                 }
             }
