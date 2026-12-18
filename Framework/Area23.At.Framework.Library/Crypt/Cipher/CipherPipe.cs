@@ -1189,10 +1189,13 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 }
                 bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
                 gifStartImage = new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT);
+
+              
+
             }
 
 
-            using (System.Drawing.Graphics gs = System.Drawing.Graphics.FromImage(mergeimg))
+            using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(gifStartImage))
             {
 
                 Color gcol = ColorTranslator.FromHtml("#a0b0a0");
@@ -1203,7 +1206,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 float gy = 78F;
                 StringFormat gFormat = new StringFormat();
                 gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
-                gs.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
+                g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
 
                 Color scol = ColorTranslator.FromHtml("#80a090");
@@ -1213,8 +1216,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 float sx = 469;
                 float sy = 2F;
                 StringFormat sFormat = new StringFormat();
-                sFormat.FormatFlags = StringFormatFlags.FitBlackBox;
-                gs.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
+                sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
+                g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
 
             }
 
@@ -1326,11 +1329,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     g.DrawString(drawString, drawFont, drawBrush, x, y, drawFormat);
                     offset += w;
                 }
-            }
-
-
-            using (System.Drawing.Graphics gs = System.Drawing.Graphics.FromImage(mergeimg))
-            {
 
                 Color gcol = ColorTranslator.FromHtml("#a0b0a0");
                 string gString = this.CipherBytesString;
@@ -1340,7 +1338,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 float gy = 78F;
                 StringFormat gFormat = new StringFormat();
                 gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
-                gs.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
+                g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
 
                 Color scol = ColorTranslator.FromHtml("#80a090");
@@ -1350,10 +1348,12 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 float sx = 469;
                 float sy = 2F;
                 StringFormat sFormat = new StringFormat();
-                sFormat.FormatFlags = StringFormatFlags.FitBlackBox;
-                gs.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
+                sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
+                g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
+
 
             }
+
 
 
             return mergeimg;
