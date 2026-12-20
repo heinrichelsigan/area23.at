@@ -431,8 +431,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     encryptBytes = wrapCipher.Encrypt(inBytes);
                     break;
 
-
-
                 case CipherEnum.ChaCha:
                 case CipherEnum.ChaCha7539:
                 case CipherEnum.Salsa20:
