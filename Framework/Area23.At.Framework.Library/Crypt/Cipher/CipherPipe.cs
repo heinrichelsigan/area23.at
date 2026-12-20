@@ -1,4 +1,5 @@
 ﻿using Area23.At.Framework.Library.Cqr;
+using Area23.At.Framework.Library.Crypt.Cipher.Block;
 using Area23.At.Framework.Library.Crypt.Cipher.Stream;
 using Area23.At.Framework.Library.Crypt.Cipher.Symmetric;
 using Area23.At.Framework.Library.Crypt.EnDeCoding;
@@ -411,7 +412,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.AsconAead128:
                 case CipherEnum.ChachaPoly:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    encryptBytes = Aead.AeadCipher.Encrypt(cipherAlgo, cpParams.CipherParameters, inBytes);
+                    Aead.AeadCipher aeadCipher = new Aead.AeadCipher(cipherAlgo, cpParams.CipherParameters, true);
+                    encryptBytes = aeadCipher.Encrypt(inBytes);
                     break;
 
                 case CipherEnum.AesWrapPad:
@@ -425,7 +427,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.Rfc5649Wrap:
                 case CipherEnum.SeedWrap:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    encryptBytes = (new Wrap.WrapCipher()).Encrypt(cipherAlgo, cpParams.CipherParameters, inBytes);
+                    Wrap.WrapCipher wrapCipher = new Wrap.WrapCipher(cipherAlgo, cpParams.CipherParameters, true);
+                    encryptBytes = wrapCipher.Encrypt(inBytes);
                     break;
 
 
@@ -475,8 +478,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 // case CipherEnum.ZenMatrix:
                 // case CipherEnum.ZenMatrix2:
                 default:
-                    Block.CryptBounceCastle cryptBounceCastle = new Block.CryptBounceCastle(cpParams, true);
-                    encryptBytes = cryptBounceCastle.Encrypt(inBytes);
+                    // Block.CryptBounceCastle cryptBounceCastle = new Block.CryptBounceCastle(cpParams, true);
+                    // encryptBytes = cryptBounceCastle.Encrypt(inBytes);
+                    BlockCipherBC bbc = new BlockCipherBC(cpParams, true);
+                    encryptBytes = bbc.Encrypt(inBytes);
                     break;
             }
 
@@ -546,7 +551,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.AsconAead128:
                 case CipherEnum.ChachaPoly:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    decryptBytes = Aead.AeadCipher.Decrypt(cipherAlgo, cpParams.CipherParameters, cipherBytes);
+                    Aead.AeadCipher aeadCipher = new Aead.AeadCipher(cipherAlgo, cpParams.CipherParameters, false);
+                    decryptBytes = aeadCipher.Decrypt(cipherBytes);
                     break;
 
                 case CipherEnum.AesWrapPad:
@@ -560,7 +566,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.Rfc5649Wrap:
                 case CipherEnum.SeedWrap:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    decryptBytes = (new Wrap.WrapCipher()).Decrypt(cipherAlgo, cpParams.CipherParameters, cipherBytes);
+                    Wrap.WrapCipher wrapCipher = new Wrap.WrapCipher(cipherAlgo, cpParams.CipherParameters, false);
+                    decryptBytes = wrapCipher.Decrypt(cipherBytes);
                     break;
 
 
@@ -595,8 +602,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 // case CipherEnum.ZenMatrix:
                 // case CipherEnum.ZenMatrix2:
                 default:
-                    Block.CryptBounceCastle cryptBounceCastle = new Block.CryptBounceCastle(cpParams, true);
-                    decryptBytes = cryptBounceCastle.Decrypt(cipherBytes);
+                    BlockCipherBC bbc = new BlockCipherBC(cpParams, false);
+                    decryptBytes = bbc.Decrypt(cipherBytes);
+                    // Block.CryptBounceCastle cryptBounceCastle = new Block.CryptBounceCastle(cpParams, true);
+                    //decryptBytes = cryptBounceCastle.Decrypt(cipherBytes);
                     break;
             }
 
@@ -1097,7 +1106,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     Font drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Bold);
                     SolidBrush drawBrush = new SolidBrush(ColorTranslator.FromHtml("#df0fef"));
                     float x = offset + 1.0F;
-                    float y = 82.5F;
+                    float y = 2.5F;
                     StringFormat drawFormat = new StringFormat();
                     drawFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                     g.DrawString(drawString, drawFont, drawBrush, x, y, drawFormat);
@@ -1150,15 +1159,13 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     switch (i)
                     {
                         case 0: y = 1F; break;
-                        case 1: x = offset - 1.0F; y = 84F; break;
-                        case 2: x = offset - 1.5F; y = 1F; break;
-                        case 3: x = offset - 2.0F; y = 86F; break;
-                        case 4: x = offset - 2.5F; y = 2F; break;
-                        case 5: x = offset - 3.0F; y = 84F; break;
-                        case 6: x = offset - 3.5F; y = 2F; break;
-                        case 7:
-                            x = offset - 4.0F; y = 76F;
-                            drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Bold); break;
+                        case 1: x = offset - 1.0F; y = 79F; break;
+                        case 2: x = offset - 1.5F; y = 2F; break;
+                        case 3: x = offset - 2.0F; y = 80F; break;
+                        case 4: x = offset - 2.5F; y = 4F; break;
+                        case 5: x = offset - 3.0F; y = 80F; break;
+                        case 6: x = offset - 3.5F; y = 0.5F; break;
+                        case 7: x = offset - 4.0F; y = 79F; break;
                         default: y = 1F + ((i % 4) * 23.0F); break;
                     }
                     StringFormat drawFormat = new StringFormat();
@@ -1167,9 +1174,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     offset += w;
                 }
             }
-            bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
-
-            gifStartImage = new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT);
 
             if (this.EncodeType != Area23.At.Framework.Library.Crypt.EnDeCoding.EncodingType.None)
             {
@@ -1186,48 +1190,35 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     StringFormat drawFormat = new StringFormat();
                     drawFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                     g.DrawString(drawString, drawFont, drawBrush, x, y, drawFormat);
-                }
-                bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
-                gifStartImage = new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT);
-
-              
-
+                }                
             }
 
+            bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
+            gifStartImage = new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT);
 
+            #region commented out animated gif encoder
             using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(gifStartImage))
             {
-
-                Color gcol = ColorTranslator.FromHtml("#90d0a0");
+                Color gcol = ColorTranslator.FromHtml("#90b0a0");
                 string gString = this.CipherBytesString;
                 Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush gBrush = new SolidBrush(gcol);
-                float gx = 2;
-                float gy = 82F;
+                float gx = 0.0F;
+                float gy = 93.0F;
                 StringFormat gFormat = new StringFormat();
-                gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gFormat.FormatFlags = StringFormatFlags.NoWrap;
                 g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
-
-                Color scol = ColorTranslator.FromHtml("#80a070");
+                Color scol = ColorTranslator.FromHtml("#809070");
                 string sString = this.PipeString;
                 Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush sBrush = new SolidBrush(scol);
-                float sx = 504;
-                float sy = 2F;
+                float sx = 570.0F;
+                float sy = 70.5F;
                 StringFormat sFormat = new StringFormat();
                 sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
                 g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
-
             }
-
-            #region commented out animated gif encoder
-            //TimeSpan ts = new TimeSpan(0, 0, 0, 0, 125);
-            //GifEncoder gifAnimEncoder = new GifEncoder(bitmaps.ToArray(), 1, ts);
-            //Bitmap animGif = new Bitmap(gifAnimEncoder._memoryStream, false);
-            //return animGif;
-            // animGif.Save("H:\\tmp\\" + DateTime.Now.ToString("yyyy-MM-DD_hhmmss") + ".gif");
-            // gifAnimEncoder.Dispose();
             #endregion commented out animated gif encoder
 
             return gifStartImage;
@@ -1253,8 +1244,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     string drawString = this.EncodeType.ToString();
                     Font drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
                     SolidBrush drawBrush = new SolidBrush(ColorTranslator.FromHtml("#fa0ade"));
-                    float x = offset + 1F;
-                    float y = 86F;
+                    float x = offset + 0.5F;
+                    float y = 2.5F;
                     StringFormat drawFormat = new StringFormat();
                     drawFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                     g.DrawString(drawString, drawFont, drawBrush, x, y, drawFormat);
@@ -1296,16 +1287,14 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     float y = 1.5F + ((i % 4) * 23.0F);
                     switch (i)
                     {
-                        case 0: y = 1F; break;
-                        case 1: x = offset - 1.0F; y = 84F; break;
+                        case 0: y = 1.5F; y = 2.5F; break;
+                        case 1: x = offset - 1.0F; y = 79F; break;
                         case 2: x = offset - 1.5F; y = 1F; break;
-                        case 3: x = offset - 2.0F; y = 86F; break;
+                        case 3: x = offset - 2.0F; y = 81F; break;
                         case 4: x = offset - 2.5F; y = 2F; break;
-                        case 5: x = offset - 3.0F; y = 84F; break;
-                        case 6: x = offset - 3.5F; y = 2F; break;
-                        case 7:
-                            x = offset - 4.0F; y = 76F;
-                            drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Bold); break;
+                        case 5: x = offset - 3.0F; y = 80F; break;
+                        case 6: x = offset - 3.5F; y = 1.0F; break;
+                        case 7: x = offset - 4.0F; y = 79F; break;
                         default: y = 1F + ((i % 4) * 23.0F); break;
                     }
                     StringFormat drawFormat = new StringFormat();
@@ -1330,31 +1319,28 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     offset += w;
                 }
 
-                Color gcol = ColorTranslator.FromHtml("#a0b0a0");
+                #region comment
+                Color gcol = ColorTranslator.FromHtml("#90b0a0");
                 string gString = this.CipherBytesString;
                 Font gFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
                 SolidBrush gBrush = new SolidBrush(gcol);
-                float gx = 2F;
-                float gy = 81F;
+                float gx = 0.0F;
+                float gy = 93.0F;
                 StringFormat gFormat = new StringFormat();
-                gFormat.FormatFlags = StringFormatFlags.FitBlackBox;
+                gFormat.FormatFlags = StringFormatFlags.NoWrap;
                 g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
-
-                Color scol = ColorTranslator.FromHtml("#80a090");
+                Color scol = ColorTranslator.FromHtml("#809070");
                 string sString = this.PipeString;
-                Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                Font sFont = new Font("Microsoft Sans Serif", 11, FontStyle.Regular);
                 SolidBrush sBrush = new SolidBrush(scol);
-                float sx = 510; 
-                float sy = 1F;
+                float sx = 570.0F;
+                float sy = 70.5F;
                 StringFormat sFormat = new StringFormat();
                 sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
                 g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
-
-
+                #endregion comment
             }
-
-
 
             return mergeimg;
         }

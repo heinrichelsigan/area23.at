@@ -9,6 +9,7 @@ using Area23.At.Framework.Library.Static;
 using Area23.At.Framework.Library.Zfx;
 using Newtonsoft.Json;
 using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Modes;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -366,7 +367,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                 case CipherEnum.ChachaPoly:
                     // case CipherEnum.Ff3_1Fpe: 
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    encryptBytes = Aead.AeadCipher.Encrypt(cipherAlgo, cpParams.CipherParameters, inBytes);
+                    Aead.AeadCipher aeadCipher = new Aead.AeadCipher(cipherAlgo, cpParams.CipherParameters, true);
+                    encryptBytes = aeadCipher.Encrypt(inBytes);
                     break;
 
                 case CipherEnum.AesWrapPad:
@@ -380,7 +382,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                 case CipherEnum.Rfc5649Wrap:
                 case CipherEnum.SeedWrap:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    encryptBytes = (new Wrap.WrapCipher()).Encrypt(cipherAlgo, cpParams.CipherParameters, inBytes);
+                    Wrap.WrapCipher wrapCipher = new Wrap.WrapCipher(cipherAlgo, cpParams.CipherParameters, true);
+                    encryptBytes = wrapCipher.Encrypt(inBytes);
                     break;
 
                 default:
@@ -463,7 +466,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                 case CipherEnum.ChachaPoly:
                     // case CipherEnum.Ff3_1Fpe: 
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    decryptBytes = Aead.AeadCipher.Decrypt(cipherAlgo, cpParams.CipherParameters, cipherBytes);
+                    Aead.AeadCipher aeadCipher = new Aead.AeadCipher(cipherAlgo, cpParams.CipherParameters, false);
+                    decryptBytes = aeadCipher.Decrypt(cipherBytes);
                     break;
 
                 case CipherEnum.AesWrapPad:
@@ -477,7 +481,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                 case CipherEnum.Rfc5649Wrap:
                 case CipherEnum.SeedWrap:
                     cpParams = new CryptParams(cipherAlgo, secretKey, secretKey);
-                    decryptBytes = (new Wrap.WrapCipher()).Decrypt(cipherAlgo, cpParams.CipherParameters, cipherBytes);
+                    Wrap.WrapCipher wrapCipher = new Wrap.WrapCipher(cipherAlgo, cpParams.CipherParameters, false);
+                    decryptBytes = wrapCipher.Decrypt(cipherBytes);
                     break;
 
                 default:

@@ -9,29 +9,29 @@ using System;
 
 namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 {
-    
+
     /// <summary>
     /// StreamCipherBC class to perform all StreamCiphers
     /// </summary>
     public class StreamCipherBC : IStreamCipher
     {
-        
+
         #region fields and properties
-        
+
         protected internal bool initialised = false, encryption;
-        
+
         /// <summary>
         /// Base symmetric key block cipher interface, contains at runtime block cipher instance to constructor
         /// </summary>
         public IStreamCipher CryptoStreamCipher { get; private set; }
 
-        public ICipherParameters StreamCipherParameters { get; private set; } 
-        
+        public ICipherParameters StreamCipherParameters { get; private set; }
+
         #endregion fields and properties
-        
+
         #region IStreamCipher interface imlementation
-        
-        public string AlgorithmName =>  CryptoStreamCipher.AlgorithmName;
+
+        public string AlgorithmName => CryptoStreamCipher.AlgorithmName;
 
         public void Reset() => CryptoStreamCipher.Reset();
 
@@ -39,7 +39,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
         {
             if (!(parameters is KeyParameter) && !(parameters is ParametersWithIV))
                 throw new ArgumentException("only KeyParameter or ParametersWithIV expected.", nameof(parameters));
-            
+
             encryption = forEncryption;
             CryptoStreamCipher.Init(forEncryption, StreamCipherParameters);
             initialised = true;
@@ -48,7 +48,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
         public byte ReturnByte(byte input) => CryptoStreamCipher.ReturnByte(input);
 
         public void ProcessBytes(byte[] input, int inOff, int length, byte[] output, int outOff)
-        {            
+        {
             output = new byte[input.Length];
             int i = inOff, j = outOff;
             for (i = inOff; i < (inOff + length); i++)
@@ -58,7 +58,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
         }
 
         public void ProcessBytes(ReadOnlySpan<byte> input, Span<byte> output)
-        {           
+        {
             output = new byte[input.Length];
             for (int i = 0; i < input.Length; i++)
             {
@@ -68,7 +68,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 
         #endregion IStreamCipher interface imlementation
 
-        
+
         /// <summary>
         /// vtor og <see cref="StreamCipherBC"/>
         /// </summary>
@@ -80,14 +80,14 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
             StreamCipherParameters = cparams.CipherParameters;
             Init(encrytion, StreamCipherParameters);
         }
-        
+
         /// <summary>
         /// generic Encryt for<see cref="StreamCipherBC"/>
         /// </summary>
         /// <param name="plainData">lain data bytes</param>
         /// <returns>ciher data bytes</returns>
         public byte[] Encrypt(byte[] plainData)
-        {           
+        {
             byte[] cipherData = new byte[plainData.Length];
             for (int j = 0; j < plainData.Length; j++)
             {
@@ -112,5 +112,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 
             return plainData;
         }
+
     }
+
 }

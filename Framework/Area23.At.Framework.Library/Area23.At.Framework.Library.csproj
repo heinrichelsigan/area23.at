@@ -184,9 +184,6 @@
     <Compile Include="Cqr\Msg\SerType.cs" />
     <Compile Include="Crypt\CException.cs" />
     <Compile Include="Crypt\Cipher\Aead\AeadCipher.cs" />
-    <Compile Include="Crypt\Cipher\Aead\AsconAeadCipher.cs" />
-    <Compile Include="Crypt\Cipher\Aead\CcmGcmAeadCipher.cs" />
-    <Compile Include="Crypt\Cipher\Aead\ChaCha20Poly.cs" />
     <Compile Include="Crypt\Cipher\Asymmetric\DH.cs" />
     <Compile Include="Crypt\Cipher\Asymmetric\Dsa.cs" />
     <Compile Include="Crypt\Cipher\Asymmetric\Rsa.cs" />
