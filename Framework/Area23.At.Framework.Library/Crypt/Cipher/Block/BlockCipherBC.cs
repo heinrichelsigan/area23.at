@@ -283,7 +283,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                     break;
                 case CipherEnum.Fish2:
                     ssize = 128;
-                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.TwofishEngine();
                     break;
                 case CipherEnum.Fish3:
@@ -293,12 +293,12 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                     break;
                 case CipherEnum.Camellia:
                     ssize = 128;
-                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.CamelliaEngine();
                     break;
                 case CipherEnum.CamelliaLight:
                     ssize = 128;
-                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.CamelliaLightEngine();
                     break;
                 case CipherEnum.Cast5:
@@ -349,7 +349,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC2Engine();
                     break;
                 case CipherEnum.RC532:
-                    cparams.SetCipherParameters(true);
+                    CipherParameters = cparams.SetCipherParameters(true);
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC532Engine();
                     break;
                 case CipherEnum.RC564:
