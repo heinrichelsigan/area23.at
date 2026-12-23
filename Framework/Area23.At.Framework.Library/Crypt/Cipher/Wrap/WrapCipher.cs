@@ -15,89 +15,117 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
     /// </summary>
     public class WrapCipher : IWrapper
     {
-
-        internal ParamStruct paramS;
-
         protected bool forWrap = true, initialised = false;
-
+        internal CipherEnum wrapCipher;
         internal IWrapper wrapEngine;
-
-        internal CipherEnum wrapCipherEnum;
-
+        internal ICipherParameters cipherParameters;
         int blockSize = 8;
 
+        #region  IWrapper interface
 
         public string AlgorithmName => wrapEngine.AlgorithmName;
 
         public void Init(bool forWrapping, ICipherParameters parameters)
         {
             forWrap = forWrapping;
-            ParamStruct paramSt = CryptHelper.GetKeyIvParams(parameters);
-            paramS = paramSt;
+            wrapEngine.Init(forWrap, parameters);
             initialised = true;
         }
 
-
-        public WrapCipher(CipherEnum cipher, ICipherParameters parameters, bool forWrapping)
+        public byte[] Wrap(byte[] input, int inOff, int length)
         {
-            wrapCipherEnum = cipher;
-            SetCipherParamsForWrapping(cipher, parameters, forWrapping);
+            if (forWrap)
+            {
+                return wrapEngine.Wrap(input, inOff, length);
+            }
+            else
+            {
+                return wrapEngine.Unwrap(input, inOff, length);
+            }
+        }
+
+        public byte[] Unwrap(byte[] input, int inOff, int length)
+        {
+            if (!forWrap)
+            {
+                return wrapEngine.Unwrap(input, inOff, length);
+            }
+            else
+            {
+                return wrapEngine.Wrap(input, inOff, length);
+            }
+        }
+
+        #endregion  IWrapper interface
+
+        public WrapCipher(CryptParams cryptParams, bool forWrapping)
+        {
+            wrapCipher = cryptParams.Cipher;
+            SetEngineParamsForWrapping(cryptParams, forWrapping);
         }
 
 
-        public void SetCipherParamsForWrapping(CipherEnum cipher, ICipherParameters parameters, bool forWrapping = true)
+        /// <summary>
+        /// SetEngineParamsForWrapping sets wrap engine and key iv parameters
+        /// </summary>
+        /// <param name="cparams"><see cref="CryptParams" /></param>
+        /// <param name="forWrapping"></param>
+        /// <exception cref="ArgumentException"></exception>
+        public void SetEngineParamsForWrapping(CryptParams cparams, bool forWrapping = true)
         {
-            wrapCipherEnum = cipher;
-            ParamStruct paramSt = CryptHelper.GetKeyIvParams(parameters);
-            paramS = paramSt;
+            wrapCipher = cparams.Cipher;
             blockSize = 8;
 
-            switch (cipher)
+            switch (cparams.Cipher)
             {
                 case CipherEnum.AesWrapPad:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 4);
+                    cipherParameters = cparams.SetKeyIvLen(16, 4, false);
                     wrapEngine = new AesWrapPadEngine(); break;
                 case CipherEnum.AriaWrapPad:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 4);
+                    cipherParameters = cparams.SetKeyIvLen(16, 4, false);
                     wrapEngine = new AriaWrapPadEngine(); break;
                 case CipherEnum.CamelliaWrap:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 8);
+                    cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     wrapEngine = new CamelliaWrapEngine(); break;
                 case CipherEnum.Des3Wrap:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 8);
+                    cipherParameters = cparams.SetKeyIvLen(16, 8, !forWrapping);
                     wrapEngine = new DesEdeWrapEngine(); break;
                 case CipherEnum.DstuWrap:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 32, 16);
+                    cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 32, 16, true);
+                    blockSize = cparams.Size;
                     blockSize = 128;
                     wrapEngine = new Dstu7624WrapEngine(blockSize); break;
                 case CipherEnum.RC2Wrap:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 8);
+                    cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     wrapEngine = new RC2WrapEngine(); break;
                 case CipherEnum.Rfc3394Wrap:
+                    cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     IBlockCipher skipJackCipher = new SkipjackEngine();
                     wrapEngine = new Rfc3394WrapEngine(skipJackCipher);
                     break;
                 case CipherEnum.Rfc3211Wrap:
+                    cipherParameters = cparams.SetCipherParameters(false);
                     IBlockCipher twoFishCipher = new TwofishEngine();
                     wrapEngine = new Rfc3211WrapEngine(twoFishCipher);
                     break;
                 case CipherEnum.Rfc5649Wrap:
+                    cipherParameters = cparams.SetKeyIvLen(16, 4, false);
                     IBlockCipher aesBlockCipher = new AesEngine();
                     wrapEngine = new Rfc5649WrapEngine(aesBlockCipher);
                     break;
                 case CipherEnum.SeedWrap:
-                    paramSt = CryptHelper.GetKeyIvParams(parameters, 16, 8);
+                    cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     wrapEngine = new SeedWrapEngine(); break;
                 default:
-                    throw new System.Exception("Unsupported wrap cipher");
+                    ArgumentException argEx =
+                        new ArgumentException($"Unsupported wrap cipher {wrapCipher}", "cparams");
+                    Area23Log.LogOriginMsgEx("WrapCipher", $"Unsupported wrap cipher {wrapCipher}", argEx);
+
+                    throw argEx;
             }
 
-            paramS = paramSt;
 
-            if (cipher == CipherEnum.DstuWrap || (!forWrapping && cipher == CipherEnum.Des3Wrap))
-                wrapEngine.Init(forWrapping, paramSt.keyParameter);
-            else
-                wrapEngine.Init(forWrapping, paramSt.CipherParameters);
+            Init(forWrapping, cipherParameters);
 
         }
 
@@ -105,34 +133,38 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
         /// <summary>
         /// Wraps plainData to wrapped data
         /// </summary>
-        /// <param name="cipher"><see cref="CipherEnum" /></param>
-        /// <param name="parameters"><see cref="ICipherParameters" /></param>
+        /// <param name="cryptParams"><see cref="CryptParams" /></param>
         /// <param name="plainData">plain bytes data</param>
         /// <returns>wrapped data</returns>
         /// <exception cref="Exception"></exception>
-        public byte[] Encrypt(CipherEnum cipher, ICipherParameters parameters, byte[] plainData)
+        public byte[] Encrypt(CryptParams cryptParams, byte[] plainData)
         {
             if (wrapEngine == null || !initialised)
-                SetCipherParamsForWrapping(cipher, parameters, true);
+                SetEngineParamsForWrapping(cryptParams, true);
             return Encrypt(plainData);
         }
 
         /// <summary>
         /// Unwraps wrapped data to plain data
         /// </summary>
-        /// <param name="cipher"></param>
-        /// <param name="parameters"></param>
-        /// <param name="wrappedData"></param>
-        /// <returns></returns>
+        /// <param name="cryptParams"><see cref="CryptParams" /></param>
+        /// <param name="cipherData"></param>
+        /// <returns>unwrapped data</returns>
         /// <exception cref="Exception"></exception>
-        public byte[] Decrypt(CipherEnum cipher, ICipherParameters parameters, byte[] cipherData)
+        public byte[] Decrypt(CryptParams cryptParams, byte[] cipherData)
         {
             if (wrapEngine == null || !initialised)
-                SetCipherParamsForWrapping(cipher, parameters, false);
+                SetEngineParamsForWrapping(cryptParams, false);
             return Decrypt(cipherData);
         }
 
 
+        /// <summary>
+        /// Wraps plainData to wrapped data with initialized engine
+        /// </summary>
+        /// <param name="plainData">plain bytes data</param>
+        /// <returns>wrapped data</returns>
+        /// <exception cref="Exception"></exception>
         public byte[] Encrypt(byte[] plainData)
         {
             if (wrapEngine == null || !initialised)
@@ -152,6 +184,12 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
         }
 
 
+        /// <summary>
+        /// Unwraps wrapped data to plain data with initialized engine
+        /// </summary>
+        /// <param name="cipherData">wrapped data</param>
+        /// <returns>Unwrapped wrapped data as plain data</returns>
+        /// <exception cref="CException"></exception>
         public byte[] Decrypt(byte[] cipherData)
         {
             if (wrapEngine == null || !initialised)
@@ -179,30 +217,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
             return EnDeCodeHelper.GetBytesTrimNulls(unwrapped);
         }
 
-
-        public byte[] Wrap(byte[] input, int inOff, int length)
-        {
-            if (forWrap)
-            {
-                return wrapEngine.Wrap(input, inOff, length);
-            }
-            else
-            {
-                return wrapEngine.Unwrap(input, inOff, length);
-            }
-        }
-
-        public byte[] Unwrap(byte[] input, int inOff, int length)
-        {
-            if (!forWrap)
-            {
-                return wrapEngine.Unwrap(input, inOff, length);
-            }
-            else
-            {
-                return wrapEngine.Wrap(input, inOff, length);
-            }
-        }
 
 
     }

@@ -24,7 +24,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         #region Properties
 
         public static AsymmetricCipherKeyPair DHKeyPair => GetDHKeyPair();
-       
 
         public static AsymmetricKeyParameter DHPublicKey => DHKeyPair.Public;
 
@@ -50,8 +49,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 
         public static AsymmetricCipherKeyPair GetDHKeyPair(int size = 1024)
         {
-            //if (dhKeyPair != null)
-            //    return dhKeyPair;
+            if (dhKeyPair != null)
+                return dhKeyPair;
 
             DHKeyPairGenerator dhKeyPairGen = new DHKeyPairGenerator();
             IRandomGenerator randGen = new VmpcRandomGenerator();

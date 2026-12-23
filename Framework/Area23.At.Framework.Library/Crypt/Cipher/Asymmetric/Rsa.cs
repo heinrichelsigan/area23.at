@@ -13,13 +13,22 @@ using System.Text;
 
 namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 {
-
     /// <summary>
+    /// Rsa Asymmetric cipher 
     /// Rsa Asymmetric cipher 
     /// see https://github.dev/Ulterius/server/blob/770d1821de43cf1d0a93c79025995bdd812a76ee/RemoteTaskServer/Utilities/Security/Rsa.cs#L71#L87
     /// https://github.dev/ThePBone/GalaxyBudsClient/blob/a06eff7713fde924466ae1a214571a2b6f0d1a42/GalaxyBudsClient/Utils/EncryptionUtils.cs#L18#L34
     /// https://github.dev/Ulterius/server/blob/770d1821de43cf1d0a93c79025995bdd812a76ee/RemoteTaskServer/Utilities/Security/Rsa.cs#L71#L87
-    /// </summary>
+    /// #!/usr/bin/bash
+    ///     KLEN=512
+    ///     if [ $# -gt 0 ] ; then KLEN=$1; fi
+    ///     if [ $KLEN -lt 512 ] ; then KLEN=512; fi
+    ///     openssl genpkey -algorithm rsa -pkeyopt rsa_keygen_bits:$KLEN > /tmp/rsa_$KLEN.pk8 2>/dev/null
+    ///     cat /tmp/rsa_$KLEN.pk8
+    ///     openssl rsa -in /tmp/rsa_$KLEN.pk8 -pubout | tee rsa_$KLEN.spki
+    ///     sleep 1
+    ///     rm -f /tmp/rsa_$KLEN.pk8
+    /// </summary>   
     public static class Rsa
     {
         #region fields
@@ -34,12 +43,12 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 
         #region Properties
 
-        internal static AsymmetricCipherKeyPair RsaKeyPair => rsaKeyPair;       
+        internal static AsymmetricCipherKeyPair RsaKeyPair => rsaKeyPair;
 
         public static RsaKeyParameters RsaPublicKey => (RsaKeyParameters)RsaKeyPair.Public;
-       
+
         private static RsaPrivateCrtKeyParameters RsaPrivateKey => (RsaPrivateCrtKeyParameters)RsaKeyPair.Private;
-       
+
 
         #endregion Properties
 
@@ -51,50 +60,42 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
                 rsaKeyPair = GenerateNewRsaKeyPair(1024);
         }
 
-        public static AsymmetricCipherKeyPair RsaGenWithKey(string pub, string priv)
-        {
-            //if (rsaKeyPair != null)
-            //    return rsaKeyPair;
-            rsaKeyPair = GetRsaKeyPair(pub, priv);
-
-            return rsaKeyPair;
-        }
 
         #endregion Ctor_Gen
 
         /// <summary>
         /// GenerateNewRsaKeyPair - generates a new rsa key pair
         /// </summary>
-        /// <returns><see cref="AsymmetricCipherKeyPairy"/></returns>
+        /// <param name="size">key size in bits</param>
+        /// <returns><see cref="AsymmetricCipherKeyPair"/></returns>
         public static AsymmetricCipherKeyPair GenerateNewRsaKeyPair(int size = 1024)
         {
-            //if (rsaKeyPair != null)
-            //    return rsaKeyPair;
-
             RsaKeyPairGenerator rsaKeyPairGen = new RsaKeyPairGenerator();
             IRandomGenerator randGen = new VmpcRandomGenerator();
 
             SecureRandom rand = new SecureRandom(randGen, size);
             KeyGenerationParameters rsaKeyParams = new KeyGenerationParameters(rand, size);
             rsaKeyPairGen.Init(rsaKeyParams);
+            rsaKeyPair = rsaKeyPairGen.GenerateKeyPair();
 
-            rsaKeyPair = rsaKeyPairGen.GenerateKeyPair();              
+            string[] keys = GetStringKeys(rsaKeyPair);
+            privateKey = keys[0];
+            publicKey = keys[1];
+
             return rsaKeyPair;
-
         }
 
         /// <summary>
         /// Get Rsa Key Pair by private and public key
         /// </summary>
-        /// <param name="publicKey"></param>
-        /// <param name="privateKey"></param>
+        /// <param name="pubKey"></param>
+        /// <param name="privKey"></param>
         /// <returns><see cref="AsymmetricCipherKeyPair"/></returns>
-        internal static AsymmetricCipherKeyPair GetRsaKeyPair(string pubKey, string privKey)
+        public static AsymmetricCipherKeyPair GetRsaKeyPair(string pubKey, string privKey)
         {
             privateKey = privKey;
             publicKey = pubKey;
             Pkcs1Encoding rsaCipher = new Pkcs1Encoding(new RsaEngine());
-            // AsymmetricCipherKeyPair keyPair;
             AsymmetricKeyParameter keyParameterPublic;
             RsaPrivateCrtKeyParameters keyParameterPrivate;
 
@@ -145,9 +146,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         /// <summary>
         /// Rsa encrypt bytes with public key
         /// </summary>
-        /// <param name="bytesToEncrypt"><see cref="byte[]">bytes to encrypt</see></param>
+        /// <param name="bytesToEncrypt"><see cref="T:byte[]">bytes to encrypt</see></param>
         /// <param name="pair"></param>
-        /// <returns>encrypted <see cref="byte[]"/></returns>
+        /// <returns>encrypted <see cref="T:byte[]"/></returns>
         public static byte[] Encrypt(byte[] bytesToEncrypt, AsymmetricCipherKeyPair pair)
         {
             var encryptEngine = new Pkcs1Encoding(new RsaEngine());
@@ -188,7 +189,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 
         public static byte[] DecryptWithPrivate(byte[] bytesToDecrypt, AsymmetricCipherKeyPair pair)
         {
-            // AsymmetricCipherKeyPair keyPair;
             var decryptEngine = new Pkcs1Encoding(new RsaEngine());
             decryptEngine.Init(false, pair.Private);
 
@@ -200,7 +200,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 
         #region EnDecryptString
 
-        /// <summary>
         /// <summary>
         /// Encrypts a string
         /// </summary>

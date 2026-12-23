@@ -11,7 +11,9 @@ using System.Text;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
 {
     /// <summary>
-    /// DSA Asymmetric cipher
+    /// Dsa Asymmetric cipher    
+    ///     openssl dsaparam -verbose -out out_des.params 2048
+    ///     openssl gendsa -aes256 -verbose -out out_des.pem  out_des.params
     /// </summary>
     public static class Dsa
     {
@@ -35,9 +37,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         }
 
         public static DsaKeyParameters DsaPublicKey => (DsaKeyParameters)DsaKeyPair.Public;
-        
+
         private static DsaPrivateKeyParameters DsaPrivateKey => (DsaPrivateKeyParameters)dsaKeyPair.Private;
-       
+
 
         public static string PrivateKey => DsaPrivateKey.ToString();
 
@@ -53,6 +55,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
             if (dsaKeyPair == null)
                 dsaKeyPair = GenerateDsaKeyPair(1024);
         }
+
 
         /// <summary>
         /// Gets a DSA key pair from the provided private and public keys in PEM format.
@@ -76,8 +79,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         /// <returns>The generated DSA key pair.</returns>
         public static AsymmetricCipherKeyPair GenerateDsaKeyPair(int size = 1024)
         {
-            // if (dsaKeyPair == null)
-            //     return dsaKeyPair;
+            if (dsaKeyPair != null)
+                return dsaKeyPair;
 
             DsaParametersGenerator dsaParamsGenerator = new DsaParametersGenerator();
 
@@ -85,19 +88,17 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
             SecureRandom rand = new SecureRandom(randGen, size);
 
             dsaParamsGenerator.Init(size, 80, rand);
-                                                       
+
             var dsaParams = dsaParamsGenerator.GenerateParameters();
             var dsaKeyParams = new DsaKeyGenerationParameters(rand, dsaParams);
             var dsaKeyPairGen = new DsaKeyPairGenerator();
             dsaKeyPairGen.Init(dsaKeyParams);
-            
+
             dsaKeyPair = dsaKeyPairGen.GenerateKeyPair();
             return dsaKeyPair;
         }
 
-
         #endregion Ctor_Gen
-
 
         /// <summary>
         /// Gets the private and public keys from the provided DSA key pair as a tuple of strings in PEM format.
@@ -105,7 +106,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         /// <param name="dsaKeyPair">The DSA key pair.</param>
         /// <returns>A tuple containing the private and public keys in PEM format.</returns>
         public static Tuple<string, string> GetKeysTuple(AsymmetricCipherKeyPair dsaKeyPair)
-        {            
+        {
             string privKey = string.Empty, pubKey = string.Empty;
             using (TextWriter textWriter1 = new StringWriter())
             {
@@ -143,7 +144,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Asymmetric
         }
 
         public static byte[] DsaSign(string msg) => DsaSign(Encoding.UTF8.GetBytes(msg));
-        
+
 
         public static bool DsaVerify(byte[] msgBytes, byte[] signatureBytes)
         {

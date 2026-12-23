@@ -4,10 +4,12 @@ using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Parameters;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Area23.At.Framework.Library.Crypt.Cipher
 {
+
 
     /// <summary>
     /// static class CryptHelper provides static helper methods for encryption / decryption
@@ -54,10 +56,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         /// <param name="keyHash">key hash</param>
         /// <param name="merge">do merge</param>
         /// <returns>doubled concatendated string of (secretKey + hash)</returns>
-        /// <exception cref="ArgumentNullException"></exception>
-        [Obsolete("Use KeyHashBytes(byte[] keyBytes, byte[] hashBytes, bool mergeKeyHash = true) instead.", false)]
-        internal static byte[] KeyUserHashBytes(string key, string keyHash, bool merge = true) =>
-                                KeyHashBytes(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(keyHash), true);
+        /// <exception cref="ArgumentNullException"></exception>        
+        internal static byte[] KeyUserHashBytes(string key, string keyHash, bool merge = true, int keyLen = 32) =>
+                                KeyHashBytes(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(keyHash), merge);
 
         /// <summary>
         /// KeyHashBytes
@@ -66,7 +67,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         /// <param name="hashBytes">key hash bytes</param>
         /// <param name="merge">do merge</param>
         /// <returns>doubled concatendated string of (secretKey + hash)</returns>
-        internal static byte[] KeyHashBytes(byte[] keyBytes, byte[] hashBytes, bool merge = true)
+        internal static byte[] KeyHashBytes(byte[] keyBytes, byte[] hashBytes, bool merge = true, int keyLen = -1)
         {
             if (keyBytes == null || keyBytes.Length == 0)
                 throw new ArgumentNullException("keyBytes");
@@ -74,28 +75,42 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             if (hashBytes == null || hashBytes.Length == 0)
                 throw new ArgumentNullException("hashBytes");
 
-            if (!merge)
-                return keyBytes.TarBytes(hashBytes);
-
+            int ob = 0;
+            byte[] obyt = new byte[ob];
             List<Byte> outBytes = new List<byte>();
-            int kb = 0, hb = 0;
-            for (int ob = 0; (ob < (keyBytes.Length + hashBytes.Length)); ob++)
-            {
-                if (kb < keyBytes.Length)
-                    outBytes.Add(keyBytes[kb++]);
-                if (hb < hashBytes.Length)
-                    outBytes.Add(hashBytes[hb++]);
-                if (hb < hashBytes.Length)
-                    outBytes.Add(hashBytes[hashBytes.Length - hb]);
-                hb++;
-                if (kb < keyBytes.Length)
-                    outBytes.Add(keyBytes[keyBytes.Length - kb]);
-                kb++;
 
-                ob = outBytes.Count;
+            if (!merge)
+            {
+                outBytes = keyBytes.TarBytes(hashBytes).ToList<byte>();
+            }
+            else
+            {
+                for (int kb = 0, hb = 0; ob < (keyBytes.Length + hashBytes.Length); ob = outBytes.Count)
+                {
+                    ob = outBytes.Count;
+                    if (kb < keyBytes.Length)
+                        outBytes.Add(keyBytes[kb++]);
+                    if (hb < hashBytes.Length)
+                        outBytes.Add(hashBytes[hb++]);
+
+                    if (hb < hashBytes.Length)
+                        outBytes.Add(hashBytes[hashBytes.Length - hb]);
+                    hb++;
+                    if (kb < keyBytes.Length)
+                        outBytes.Add(keyBytes[keyBytes.Length - kb]);
+                    kb++;
+                }
             }
 
-            return outBytes.ToArray();
+            ob = outBytes.Count;
+            if (keyLen < 0 || ob < keyLen)
+            {
+                keyLen = outBytes.Count;
+            }
+            obyt = new byte[keyLen];
+            Array.Copy(outBytes.ToArray(), 0, obyt, 0, keyLen);
+
+            return obyt;
         }
 
         public static byte[] GetKeyBytesSingle(string keyHash, int keyLen = 16) => GetKeyBytesSingle(Encoding.UTF8.GetBytes(keyHash), keyLen);
@@ -122,7 +137,16 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         public static byte[] GetKeyBytesSimple(string key, string keyHash, int keyLen = 16)
         {
             if (string.IsNullOrEmpty(key))
-                throw new ArgumentNullException("key");
+            {
+                if (string.IsNullOrEmpty(keyHash))
+                    throw new ArgumentNullException("key");
+                else
+                {
+                    key = keyHash;
+                    keyHash = string.Empty;
+                }
+            }
+
 
             byte[] outBytes = new byte[keyLen];
             for (int kb = 0; kb < keyLen; kb++)
@@ -194,17 +218,18 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             return outBytes;
         }
 
+
         #endregion GetUserKeyBytes
 
-
+        /*
         public static ParamStruct GetKeyIvParams(ICipherParameters cipherParams) => GetKeyIvParams(cipherParams, 0, 0);
-
+        
         public static ParamStruct GetKeyIvParams(ICipherParameters cipherParams, int keyLen, int ivLen)
         {
             byte[] keyBytes = new byte[0];
             byte[] ivBytes = new byte[0];
             ParamStruct paramS = new ParamStruct();
-
+            
             if (cipherParams is KeyParameter)
             {
                 keyBytes = ((KeyParameter)cipherParams).GetKey();
@@ -223,17 +248,17 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 ivBytes = ivBytes == null || ivBytes.Length == 0 ? new byte[0] : ivBytes;
                 paramS = new ParamStruct(keyBytes, keyLen, ivBytes, ivLen);
             }
-
+            
             if (keyBytes.Length == 0 && ivBytes.Length == 0)
-                throw new ArgumentNullException("parameters",
+                throw new ArgumentNullException("parameters", 
                     "KeyParameter and/or ParametersWithIV contain a null or empty key or iv.");
 
 
             return paramS;
         }
-
-
+        */
     }
+
 
 
 }

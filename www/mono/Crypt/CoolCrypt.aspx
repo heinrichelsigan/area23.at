@@ -160,7 +160,7 @@
 
                         <asp:ListItem Enabled="true" Value="Rijndael" Selected="false">Rijndael</asp:ListItem>
                         <asp:ListItem Enabled="true" Value="Rsa" Selected="false">Rsa</asp:ListItem>
-                        <asp:ListItem Enabled="true" Value="Salsa" Selected="false">Salsa</asp:ListItem>
+                        <asp:ListItem Enabled="true" Value="Salsa20" Selected="false">Salsa20</asp:ListItem>
                         <asp:ListItem Enabled="true" Value="Seed" Selected="false">Seed</asp:ListItem>
                         <asp:ListItem Enabled="true" Value="SeedWrap" Selected="false">SeedWrap</asp:ListItem>                        
                         <asp:ListItem Enabled="true" Value="Serpent" Selected="false">Serpent</asp:ListItem>

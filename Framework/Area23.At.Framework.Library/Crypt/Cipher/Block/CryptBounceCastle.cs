@@ -13,6 +13,7 @@ using System;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Block
 {
 
+
     /// <summary>
     /// Generic CryptBounceCastle Encryption / Decryption class
     /// supports <see cref="CamelliaEngine"/>, <see cref="Gost28147Engine"/>, <see cref="RC2Engine"/>,
@@ -305,10 +306,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
             // var cipher = CryptoBlockCipher;
             if (Iv.IsNullByteArray())
             {
-                CMode = CipherMode2.ECB;                
+                CMode = CipherMode2.ECB;
             }
             BufBlockCiffre = (BufferedBlockCipher)BlockCipherBC.SwitchPadBufCiphByCipherMode2(
-                                PadBufBlockCiph, CryptoBlockCipher, CryptoBlockCipherPadding, CMode, Size);            
+                                PadBufBlockCiph, CryptoBlockCipher, CryptoBlockCipherPadding, CMode, Size);
             Mode = CMode.ToString();
 
             // BufBlockCiffre.Reset()                

@@ -10,6 +10,7 @@ using System;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 {
 
+
     /// <summary>
     /// StreamCipherBC class to perform all StreamCiphers
     /// </summary>
@@ -41,10 +42,13 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
                 throw new ArgumentException("only KeyParameter or ParametersWithIV expected.", nameof(parameters));
 
             encryption = forEncryption;
-            CryptoStreamCipher.Init(forEncryption, StreamCipherParameters);
+            CryptoStreamCipher.Init(forEncryption, parameters);
             initialised = true;
         }
 
+        /// <summary>encrypt/decrypt a single byte returning the result.</summary>
+        /// <param name="input">the byte to be processed.</param>
+        /// <returns>the result of processing the input byte.</returns>
         public byte ReturnByte(byte input) => CryptoStreamCipher.ReturnByte(input);
 
         public void ProcessBytes(byte[] input, int inOff, int length, byte[] output, int outOff)
@@ -68,16 +72,83 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 
         #endregion IStreamCipher interface imlementation
 
+        /// <summary>
+        /// StreamCipherBC constructor with <see cref="CryptParams"/> as argument
+        /// </summary>
+        /// <param name="cryptParams"><see cref="CryptParams"/></param>
+        /// <exception cref="ArgumentException"></exception>
+        public StreamCipherBC(CryptParams cryptParams)
+        {
+            switch (cryptParams.Cipher)
+            {
+                case CipherEnum.ChaCha:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 8, false);
+                    CryptoStreamCipher = new ChaChaEngine();
+                    break;
+                case CipherEnum.ChaCha7539:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 12);
+                    CryptoStreamCipher = new ChaCha7539Engine();
+                    break;
+                case CipherEnum.XChaCha20:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 24);
+                    CryptoStreamCipher = new XChaCha20Engine();
+                    break;
+                case CipherEnum.HC128:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(16, 16);
+                    CryptoStreamCipher = new HC128Engine();
+                    break;
+                case CipherEnum.HC256:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 16);
+                    CryptoStreamCipher = new HC256Engine();
+                    break;
+                case CipherEnum.Isaac:
+                    StreamCipherParameters =
+                        cryptParams.SetCipherParameters(true);
+                    CryptoStreamCipher = new IsaacEngine();
+                    break;
+                case CipherEnum.RC4:
+                    StreamCipherParameters =
+                        cryptParams.SetCipherParameters(true);
+                    CryptoStreamCipher = new RC4Engine();
+                    break;
+                case CipherEnum.Salsa20:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 8, false);
+                    CryptoStreamCipher = new Salsa20Engine();
+                    break;
+                case CipherEnum.XSalsa20:
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(32, 24, false);
+                    CryptoStreamCipher = new XSalsa20Engine();
+                    break;
+                case CipherEnum.Vmpc: // VmpcK 
+                    StreamCipherParameters = cryptParams.SetCipherParameters(false);
+                    CryptoStreamCipher = new VmpcEngine();
+                    break;
+                case CipherEnum.VmpcKsa3: // VmpcK 
+                    StreamCipherParameters = cryptParams.SetKeyIvLen(64, 16, false);
+                    // StreamCipherParameters = cryptParams.SetCipherParameters(false);
+                    CryptoStreamCipher = new VmpcKsa3Engine();
+                    break;
+                default:
+                    ArgumentException argEx = new ArgumentException($"Invalid CipherEnum {cryptParams.Cipher} in cryptParams",
+                        "cryptParams");
+                    Area23Log.LogOriginMsgEx("StreamCipherBC", $"Invalid CipherEnum {cryptParams.Cipher} in cryptParams", argEx);
+                    throw argEx;
+            }
+        }
 
         /// <summary>
-        /// vtor og <see cref="StreamCipherBC"/>
+        /// StreamCipherBC constructor <see cref="StreamCipherBC"/>
         /// </summary>
         /// <param name="cparams">CryptParams</param>
         /// <param name="encrytion">true for encrytion, false for decrytion</param>
-        public StreamCipherBC(CryptParams cparams, bool encrytion = true)
+        public StreamCipherBC(CryptParams cparams, bool encrytion = true) : this(cparams)
         {
-            CryptoStreamCipher = cparams.StreamCipher == null ? new ChaChaEngine() : cparams.StreamCipher;
-            StreamCipherParameters = cparams.CipherParameters;
+
+            if (CryptoStreamCipher == null)
+            {
+                ;
+            }
+            // StreamCipherParameters = cparams.CipherParameters;
             Init(encrytion, StreamCipherParameters);
         }
 
@@ -112,7 +183,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Stream
 
             return plainData;
         }
-
     }
 
 }
