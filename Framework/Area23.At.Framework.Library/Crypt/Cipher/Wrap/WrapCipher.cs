@@ -16,7 +16,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
     public class WrapCipher : IWrapper
     {
         protected bool forWrap = true, initialised = false;
-        internal CipherEnum wrapCipher;
+        internal WrapCipherEnum wrapCipher;
         internal IWrapper wrapEngine;
         internal ICipherParameters cipherParameters;
         int blockSize = 8;
@@ -60,7 +60,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
 
         public WrapCipher(CryptParams cryptParams, bool forWrapping)
         {
-            wrapCipher = cryptParams.Cipher;
+            wrapCipher = cryptParams.WrapCipher;
             SetEngineParamsForWrapping(cryptParams, forWrapping);
         }
 
@@ -73,47 +73,51 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
         /// <exception cref="ArgumentException"></exception>
         public void SetEngineParamsForWrapping(CryptParams cparams, bool forWrapping = true)
         {
-            wrapCipher = cparams.Cipher;
+            wrapCipher = cparams.WrapCipher;
             blockSize = 8;
 
-            switch (cparams.Cipher)
+            switch (cparams.WrapCipher)
             {
-                case CipherEnum.AesWrapPad:
+                case WrapCipherEnum.AesWrapPad:
+                    cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 16, 4, false);
+                    wrapEngine = new AesWrapPadEngine();
+                    break;
+                case WrapCipherEnum.AriaWrapPad:
                     cipherParameters = cparams.SetKeyIvLen(16, 4, false);
-                    wrapEngine = new AesWrapPadEngine(); break;
-                case CipherEnum.AriaWrapPad:
-                    cipherParameters = cparams.SetKeyIvLen(16, 4, false);
-                    wrapEngine = new AriaWrapPadEngine(); break;
-                case CipherEnum.CamelliaWrap:
+                    wrapEngine = new AriaWrapPadEngine();
+                    break;
+                case WrapCipherEnum.CamelliaWrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     wrapEngine = new CamelliaWrapEngine(); break;
-                case CipherEnum.Des3Wrap:
-                    cipherParameters = cparams.SetKeyIvLen(16, 8, !forWrapping);
-                    wrapEngine = new DesEdeWrapEngine(); break;
-                case CipherEnum.DstuWrap:
+                case WrapCipherEnum.Des3Wrap:
+                    cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 16, 8, !forWrapping);
+                    wrapEngine = new DesEdeWrapEngine();
+                    break;
+                case WrapCipherEnum.DstuWrap:
                     cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 32, 16, true);
                     blockSize = cparams.Size;
-                    blockSize = 128;
-                    wrapEngine = new Dstu7624WrapEngine(blockSize); break;
-                case CipherEnum.RC2Wrap:
-                    cipherParameters = cparams.SetKeyIvLen(16, 8, false);
-                    wrapEngine = new RC2WrapEngine(); break;
-                case CipherEnum.Rfc3394Wrap:
+                    wrapEngine = new Dstu7624WrapEngine(blockSize);
+                    break;
+                case WrapCipherEnum.RC2Wrap:
+                    cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 16, 8, !forWrapping);
+                    wrapEngine = new RC2WrapEngine();
+                    break;
+                case WrapCipherEnum.Rfc3394Wrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     IBlockCipher skipJackCipher = new SkipjackEngine();
                     wrapEngine = new Rfc3394WrapEngine(skipJackCipher);
                     break;
-                case CipherEnum.Rfc3211Wrap:
-                    cipherParameters = cparams.SetCipherParameters(false);
+                case WrapCipherEnum.Rfc3211Wrap:
+                    cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 32, 16, false);
                     IBlockCipher twoFishCipher = new TwofishEngine();
                     wrapEngine = new Rfc3211WrapEngine(twoFishCipher);
                     break;
-                case CipherEnum.Rfc5649Wrap:
+                case WrapCipherEnum.Rfc5649Wrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 4, false);
                     IBlockCipher aesBlockCipher = new AesEngine();
                     wrapEngine = new Rfc5649WrapEngine(aesBlockCipher);
                     break;
-                case CipherEnum.SeedWrap:
+                case WrapCipherEnum.SeedWrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 8, false);
                     wrapEngine = new SeedWrapEngine(); break;
                 default:
@@ -123,6 +127,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
 
                     throw argEx;
             }
+
+            blockSize = cparams.Size;
 
 
             Init(forWrapping, cipherParameters);
@@ -216,7 +222,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
 
             return EnDeCodeHelper.GetBytesTrimNulls(unwrapped);
         }
-
 
 
     }

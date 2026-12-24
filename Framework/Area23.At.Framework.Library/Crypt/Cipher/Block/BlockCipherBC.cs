@@ -15,7 +15,6 @@ using System;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Block
 {
 
-
     /// <summary>
     /// Generic BlockCipherBC BounceCastle Encryption / Decryption class
     /// supports <see cref="CamelliaEngine"/>, <see cref="Gost28147Engine"/>, <see cref="RC2Engine"/>,
@@ -141,7 +140,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
             KeyParameter keyParam = new KeyParameter(key);
             try
             {
-                CryptoBlockCipher.Init(forEncryption, CipherParameters);
+                CryptoBlockCipher.Init(forEncryption, ciphParams);
             }
             catch (Exception exInit)
             {
@@ -184,7 +183,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
             // TODO: fix this
             try
             {
-                PadBufBlockCiph.Init(forEncryption, kCiphParams);
+                PadBufBlockCiph.Init(forEncryption, CipherParameters);
             }
             catch (Exception exInit)
             {
@@ -207,7 +206,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                     BufBlockCiffre.Init(forEncryption, kCiphParams);
                 }
             }
-           
+
             initialised = true;
         }
 
@@ -231,7 +230,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
             return CryptoBlockCipher.ProcessBlock(inBuf, inOff, outBuf, outOff);
         }
 
-       
         #endregion IBlockCipher Interface
 
         #region ctor_init_gen
@@ -331,7 +329,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Dstu7624Engine(ssize);
                     break;
                 case CipherEnum.Gost28147:
-                    CipherParameters = cparams.SetCipherParameters(true);
+                    ssize = 256;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 16, true);
                     CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Gost28147Engine();
                     break;
                 case CipherEnum.Idea:
@@ -582,8 +581,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                 catch (Exception exEncrypt2)
                 {
                     Area23Log.LogOriginMsgEx("BlockCipherBC",
-                        $"{PadBufBlockCiph.AlgorithmName}: Exceptíon on encrypt", exEncrypt2, 2);
-                    throw new CException($"{PadBufBlockCiph.AlgorithmName}: Exceptíon on encrypt",
+                        $"{BufBlockCiffre.AlgorithmName}: Exceptíon on encrypt", exEncrypt2, 2);
+                    throw new CException($"{BufBlockCiffre.AlgorithmName}: Exceptíon on encrypt",
                         exEncrypt2);
 
                 }
@@ -621,10 +620,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
                 }
                 catch (Exception exDecrypt2)
                 {
-                    Area23Log.LogOriginMsgEx("CryptBounceCastle",
+                    Area23Log.LogOriginMsgEx("BlockCipherBC",
                         $"CryptBounceCastle {PadBufBlockCiph.AlgorithmName}: Exceptíon on 2x decrypting", exDecrypt2);
                     plainData = new byte[outputSize];
-                    throw new CException($"CryptBounceCastle {PadBufBlockCiph.AlgorithmName}: Exceptíon on 2x decrypting",
+                    throw new CException($"BlockCipherBC {PadBufBlockCiph.AlgorithmName}: Exceptíon on 2x decrypting",
                         exDecrypt2);
                 }
             }

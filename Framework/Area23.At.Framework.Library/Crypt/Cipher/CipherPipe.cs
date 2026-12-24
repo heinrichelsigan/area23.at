@@ -52,7 +52,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         protected internal ZipType zType = ZipType.None;
         protected internal CipherEnum[] inPipe;
         protected internal EncodingType encodeType = EncodingType.Base64;
-        protected internal KeyHash kHash = KeyHash.Hex;
+        protected internal KeyHash kHash = KeyHash.Empty;
         protected internal bool includeStremCiphers = false;
         // private readonly string pipeString;
 
@@ -84,6 +84,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         public virtual CipherMode2 CMode2 { get; set; } = CipherMode2.CFB;
 
         public virtual CipherMode CMode { get => CMode2.ToCipherMode(); set => CMode2 = value.FromCipherMode(); }
+
+        public virtual bool IncludeStreamCiphers { get => includeStremCiphers; }
 
         /// <summary>
         /// PipeString will always be generated on the fly from <see cref="InPipe"/>
@@ -126,16 +128,16 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
         public virtual byte[] PipeCipherBytes
-        {  
+        {
             get
             {
                 byte[] hexBytes = new byte[8];
-                for (int wc = 0; wc  < InPipe.Length; wc++)
+                for (int wc = 0; wc < InPipe.Length; wc++)
                 {
-                    hexBytes[wc] = (byte)(InPipe[wc]);                   
+                    hexBytes[wc] = (byte)(InPipe[wc]);
                 }
                 return hexBytes.FillWithZeros(8);
-            } 
+            }
         }
 
 #if STAGE_DICT_PIPE_DBG
@@ -157,7 +159,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 #endif
 
         #endregion fields and properties
-
 
         #region ctor CipherPipe
 
@@ -286,8 +287,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     CipherEnum cipherEnm = CipherEnumExtensions.ByteCipherDict[cb];
                     pipeList.Add(cipherEnm);
 
-                    Util.Area23Log.LogOriginMsg("SecureCipherPipe",
+                    Area23Log.LogOriginMsg("SecureCipherPipe",
                         "keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm, 2);
+                    if (!Constants.NOLog)
+                        Console.Out.WriteLine("keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm);
                 }
             }
 
@@ -366,7 +369,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
         #endregion json
 
+
         #region static members EncryptBytesFast DecryptBytesFast
+
 
         /// <summary>
         /// Generic encrypt bytes to bytes
@@ -410,26 +415,26 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     encryptBytes = (new Block.ZenMatrix2(secretKey, hash, false)).Encrypt(inBytes);
                     break;
 
-                case CipherEnum.AesCcm:
-                case CipherEnum.AesGcm:
-                case CipherEnum.Ascon:
-                case CipherEnum.AsconAead128:
-                case CipherEnum.ChachaPoly:
-                    encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
-                    break;
+                // case CipherEnum.AesCcm:
+                // case CipherEnum.AesGcm:
+                // case CipherEnum.Ascon:
+                // case CipherEnum.AsconAead128:
+                // case CipherEnum.ChachaPoly:
+                //  encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
+                //  break;
 
-                case CipherEnum.AesWrapPad:
-                case CipherEnum.AriaWrapPad:
-                case CipherEnum.CamelliaWrap:
-                case CipherEnum.Des3Wrap:
-                case CipherEnum.DstuWrap:
-                case CipherEnum.RC2Wrap:
-                case CipherEnum.Rfc3211Wrap:
-                case CipherEnum.Rfc3394Wrap:
-                case CipherEnum.Rfc5649Wrap:
-                case CipherEnum.SeedWrap:
-                    encryptBytes = new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
-                    break;
+                // case CipherEnum.AesWrapPad:
+                // case CipherEnum.AriaWrapPad:
+                // case CipherEnum.CamelliaWrap:
+                // case CipherEnum.Des3Wrap:
+                // case CipherEnum.DstuWrap:
+                // case CipherEnum.RC2Wrap:
+                // case CipherEnum.Rfc3211Wrap:
+                // case CipherEnum.Rfc3394Wrap:
+                // case CipherEnum.Rfc5649Wrap:
+                // case CipherEnum.SeedWrap:
+                //  encryptBytes = new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
+                //  break;
 
                 case CipherEnum.ChaCha:
                 case CipherEnum.ChaCha7539:
@@ -530,26 +535,26 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     decryptBytes = (new Block.ZenMatrix2(secretKey, hash, false)).Decrypt(cipherBytes);
                     break;
 
-                case CipherEnum.AesCcm:
-                case CipherEnum.AesGcm:
-                case CipherEnum.Ascon:
-                case CipherEnum.AsconAead128:
-                case CipherEnum.ChachaPoly:
-                    decryptBytes = new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
-                    break;
+                // case CipherEnum.AesCcm:
+                // case CipherEnum.AesGcm:
+                // case CipherEnum.Ascon:
+                // case CipherEnum.AsconAead128:
+                // case CipherEnum.ChachaPoly:
+                //  decryptBytes =  new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
+                //  break;
 
-                case CipherEnum.AesWrapPad:
-                case CipherEnum.AriaWrapPad:
-                case CipherEnum.CamelliaWrap:
-                case CipherEnum.Des3Wrap:
-                case CipherEnum.DstuWrap:
-                case CipherEnum.RC2Wrap:
-                case CipherEnum.Rfc3211Wrap:
-                case CipherEnum.Rfc3394Wrap:
-                case CipherEnum.Rfc5649Wrap:
-                case CipherEnum.SeedWrap:
-                    decryptBytes = new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);
-                    break;
+                // case CipherEnum.AesWrapPad:
+                // case CipherEnum.AriaWrapPad:
+                // case CipherEnum.CamelliaWrap:
+                // case CipherEnum.Des3Wrap:
+                // case CipherEnum.DstuWrap:
+                // case CipherEnum.RC2Wrap:
+                // case CipherEnum.Rfc3211Wrap:
+                // case CipherEnum.Rfc3394Wrap:
+                // case CipherEnum.Rfc5649Wrap:
+                // case CipherEnum.SeedWrap:
+                //  decryptBytes =  new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);
+                //  break;
 
                 case CipherEnum.ChaCha:
                 case CipherEnum.ChaCha7539:
@@ -766,7 +771,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 secretKey = "";
             string hash = hashIv ?? "";
             if (string.IsNullOrEmpty(hash) && !string.IsNullOrEmpty(secretKey))
-                hash = (KHash != null) ? KHash.Hash(secretKey) : EnDeCodeHelper.KeyToHex(secretKey);
+                hash = KHash.Hash(secretKey);
             cipherKey = string.IsNullOrEmpty(secretKey) ? cipherKey : secretKey;
             cipherHash = hash;
             CMode2 = cmode2;
@@ -805,7 +810,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 secretKey = "";
             string hash = hashIv ?? "";
             if (string.IsNullOrEmpty(hash) && !string.IsNullOrEmpty(secretKey))
-                hash = (KHash != null) ? KHash.Hash(secretKey) : EnDeCodeHelper.KeyToHex(secretKey);
+                hash = KHash.Hash(secretKey);
             cipherKey = string.IsNullOrEmpty(secretKey) ? cipherKey : secretKey;
             cipherHash = hash;
             CMode2 = cmode2;
@@ -1079,6 +1084,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         #endregion multiple rounds en-de-cryption
 
         #region graphics bmp creation
+
+
 #pragma warning disable CA1416 // Validate platform compatibility
 
         /// <summary>
@@ -1093,7 +1100,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
             string bmpName = "";
             int w = Constants.PIPE_IMG_WIDTH_OFFSET, offset = 0, startset = 0;
-            if (this.ZType != Area23.At.Framework.Library.Zfx.ZipType.None)
+            if (this.ZType != ZipType.None)
             {
                 using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(mergeimg))
                 {
@@ -1101,7 +1108,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     ximage = new Bitmap(Properties.Resource.block_arrow_right_zip, new Size(64, 64));
                     g.DrawImage(ximage, new System.Drawing.Rectangle(0, 20, w, 64));
                     string drawString = this.ZType.ToString();
-                    Font drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Bold);
+                    Font drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Bold);
                     SolidBrush drawBrush = new SolidBrush(ColorTranslator.FromHtml("#df0fef"));
                     float x = offset + 1.0F;
                     float y = 2.5F;
@@ -1127,10 +1134,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     bmpName = $"arrow_right-{i:x1}";
                     if (cipher.IsStreamCipher())
                         bmpName = $"Arrow_Sharp_Right_{i:x1}";
-                    if (cipher.IsAeadCipher())
-                        bmpName = $"AeadArrow{i:x1}";
-                    if (cipher.IsWrapCipher())
-                        bmpName = $"WrapArrow{i:x1}";
+                    // if (cipher.IsAeadCipher())
+                    // bmpName = $"AeadArrow{i:x1}";
+                    // if (cipher.IsWrapCipher())
+                    // bmpName = $"WrapArrow{i:x1}";
 
                     object obj = Properties.Resource.ResourceManager.GetObject(bmpName, CultureInfo.CurrentCulture);
                     ximage = new Bitmap(((System.Drawing.Bitmap)(obj)));
@@ -1150,13 +1157,13 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 {
                     Color color = (i < 5) ? ColorTranslator.FromHtml("#0000ee") : ColorTranslator.FromHtml("#0000dd");
                     string drawString = this.InPipe[i].ToString();
-                    Font drawFont = new Font("Microsoft Sans Serif", 11, FontStyle.Regular);
+                    Font drawFont = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
                     SolidBrush drawBrush = new SolidBrush(color);
                     float x = offset;
                     float y = 2F + ((i % 4) * 23.0F);
                     switch (i)
                     {
-                        case 0: y = 1F; break;
+                        case 0: y = 0.5F; break;
                         case 1: x = offset - 1.0F; y = 79F; break;
                         case 2: x = offset - 1.5F; y = 2F; break;
                         case 3: x = offset - 2.0F; y = 80F; break;
@@ -1173,7 +1180,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 }
             }
 
-            if (this.EncodeType != Area23.At.Framework.Library.Crypt.EnDeCoding.EncodingType.None)
+            if (this.EncodeType != EncodingType.None)
             {
                 using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(mergeimg))
                 {
@@ -1188,7 +1195,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     StringFormat drawFormat = new StringFormat();
                     drawFormat.FormatFlags = StringFormatFlags.FitBlackBox;
                     g.DrawString(drawString, drawFont, drawBrush, x, y, drawFormat);
-                }                
+                }
             }
 
             bitmaps.Add(new Bitmap(mergeimg, Constants.PIPE_IMG_WIDTH, Constants.PIPE_IMG_HEIGHT));
@@ -1207,9 +1214,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 gFormat.FormatFlags = StringFormatFlags.NoWrap;
                 g.DrawString(gString, gFont, gBrush, gx, gy, gFormat);
 
+
                 Color scol = ColorTranslator.FromHtml("#809070");
                 string sString = this.PipeString;
-                Font sFont = new Font("Microsoft Sans Serif", 10, FontStyle.Regular);
+                Font sFont = new Font("Microsoft Sans Serif", 11, FontStyle.Regular);
                 SolidBrush sBrush = new SolidBrush(scol);
                 float sx = 570.0F;
                 float sy = 70.5F;
@@ -1234,7 +1242,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(mergeimg))
             {
                 int w = Constants.PIPE_IMG_WIDTH_OFFSET, offset = 0, startset = 0;
-                if (this.EncodeType != Area23.At.Framework.Library.Crypt.EnDeCoding.EncodingType.None)
+                if (this.EncodeType != EncodingType.None)
                 {
                     w = Constants.PIPE_IMG_WIDTH_OFFSET;
                     ximage = new Bitmap(Properties.Resource.encoding_right_0, new Size(64, 64));
@@ -1261,10 +1269,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     bmpName = $"arrow_right-{r:x1}";
                     if (cipher.IsStreamCipher())
                         bmpName = $"Arrow_Sharp_Right_{i:x1}";
-                    if (cipher.IsAeadCipher())
-                        bmpName = $"AeadArrow{i:x1}";
-                    if (cipher.IsWrapCipher())
-                        bmpName = $"WrapArrow{i:x1}";
+                    // if (cipher.IsAeadCipher())
+                    //  bmpName = $"AeadArrow{i:x1}";
+                    // if (cipher.IsWrapCipher())
+                    //  bmpName = $"WrapArrow{i:x1}";
 
                     object obj = Properties.Resource.ResourceManager.GetObject(bmpName, CultureInfo.CurrentCulture);
                     ximage = new Bitmap(((System.Drawing.Bitmap)(obj)), new Size(64, 64));
@@ -1301,7 +1309,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                     offset += w;
                 }
 
-                if (this.ZType != Area23.At.Framework.Library.Zfx.ZipType.None)
+                if (this.ZType != ZipType.None)
                 {
                     w = Constants.PIPE_IMG_WIDTH_OFFSET;
                     ximage = new Bitmap(Properties.Resource.compress_right_end_0, new Size(64, 64));
@@ -1338,12 +1346,14 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 sFormat.FormatFlags = StringFormatFlags.DisplayFormatControl;
                 g.DrawString(sString, sFont, sBrush, sx, sy, sFormat);
                 #endregion comment
+
             }
 
             return mergeimg;
         }
 
 #pragma warning restore CA1416 // Validate platform compatibility
+
         #endregion graphics bmp creation
 
         #region old code out commented

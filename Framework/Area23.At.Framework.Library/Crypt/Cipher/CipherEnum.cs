@@ -13,7 +13,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
     [DefaultValue("Aes")]
     public enum CipherEnum : byte
     {
-        Aes = 0x0, 
+        Aes = 0x0,
         BlowFish = 0x1,
         Camellia = 0x2,
         Cast6 = 0x3,
@@ -40,7 +40,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         Des = 0x17,
         Aria = 0x18,
         CamelliaLight = 0x19,
-        Dstu7624 = 0x1a,        
+        Dstu7624 = 0x1a,
         AesLight = 0x1b,
         ZenMatrix = 0x1c,
 
@@ -58,16 +58,16 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         XSalsa20 = 0x27,
 
         // AEADCipher
-        AesCcm = 0x28,
-        AesGcm = 0x29,
-        Ascon = 0x2a,
-        ChachaPoly = 0x2b,
-        
+        // AesCcm = 0x28,
+        // AesGcm = 0x29,
+        // Ascon = 0x2a,
+        // ChachaPoly = 0x2b,
+
         // WrapCipher
-        AesWrapPad = 0x2c,
-        Des3Wrap = 0x2d,
-        SeedWrap = 0x2e,
-        Rfc3394Wrap = 0x2f,
+        // AesWrapPad = 0x2c,
+        // Des3Wrap = 0x2d,
+        // SeedWrap = 0x2e,
+        // Rfc3394Wrap = 0x2f,
 
         // non bc classical implemented algorithms
         Des3Net = 0x30,
@@ -75,14 +75,14 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         ZenMatrix2 = 0x32,
 
         // several other wrap and few aead ciphers
-        CamelliaWrap = 0x33,
-        AriaWrapPad = 0x34,
-        DstuWrap = 0x35,
-        RC2Wrap = 0x36,
+        // CamelliaWrap = 0x33,
+        // AriaWrapPad = 0x34,
+        // DstuWrap = 0x35,
+        // RC2Wrap = 0x36,
 
-        AsconAead128 = 0x37,
-        Rfc3211Wrap = 0x38,
-        Rfc5649Wrap = 0x39,
+        // AsconAead128 = 0x37,
+        // Rfc3211Wrap = 0x38,
+        // Rfc5649Wrap = 0x39,
 
         // Ff3_1Fpe = 0x3a, 
 
@@ -103,7 +103,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         // None = 0xff
 
     }
-
 
     /// <summary>
     /// Extensions methods for <see cref="CipherEnum"/>
@@ -200,29 +199,29 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.Vmpc: return 'v';
                 case CipherEnum.VmpcKsa3: return 'V';
 
-                case CipherEnum.AesCcm: return 'M';
-                case CipherEnum.AesGcm: return 'G';
-                case CipherEnum.Ascon: return 'n';
-                case CipherEnum.ChachaPoly: return 'P';
+                // case CipherEnum.AesCcm:         return 'M';
+                // case CipherEnum.AesGcm:         return 'G';
+                // case CipherEnum.Ascon:          return 'n';
+                // case CipherEnum.ChachaPoly:     return 'P';
 
-                case CipherEnum.AesWrapPad: return 'p';
-                case CipherEnum.Des3Wrap: return 'w';
-                case CipherEnum.SeedWrap: return 'W';
-                case CipherEnum.Rfc3394Wrap: return 'U';
+                // case CipherEnum.AesWrapPad:     return 'p';
+                // case CipherEnum.Des3Wrap:       return 'w';
+                // case CipherEnum.SeedWrap:       return 'W';
+                // case CipherEnum.Rfc3394Wrap:    return 'U';
 
 
                 case CipherEnum.ZenMatrix2: return 'Z';
                 case CipherEnum.AesNet: return 'E';
                 case CipherEnum.Des3Net: return 'e';
 
-                case CipherEnum.CamelliaWrap: return 'K';
-                case CipherEnum.AriaWrapPad: return 'k';
-                case CipherEnum.DstuWrap: return 'O';
-                case CipherEnum.RC2Wrap: return 'o';
+                // case CipherEnum.CamelliaWrap:   return 'K';
+                // case CipherEnum.AriaWrapPad:    return 'k';
+                // case CipherEnum.DstuWrap:       return 'O';
+                // case CipherEnum.RC2Wrap:        return 'o';
 
-                case CipherEnum.Rfc3211Wrap: return 'x';
-                case CipherEnum.Rfc5649Wrap: return 'X';
-                case CipherEnum.AsconAead128: return 'Y';
+                // case CipherEnum.Rfc3211Wrap: return 'x';
+                // case CipherEnum.Rfc5649Wrap: return 'X';
+                // case CipherEnum.AsconAead128: return 'Y';
                 // case CipherEnum.Ff3_1Fpe:    return 'y';
 
 
@@ -265,43 +264,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
 
-        public static bool IsAeadCipher(this CipherEnum cipher)
-        {
-            switch (cipher)
-            {
-                case CipherEnum.AesCcm:
-                case CipherEnum.AesGcm:
-                case CipherEnum.Ascon:
-                case CipherEnum.AsconAead128:
-                case CipherEnum.ChachaPoly:
-                    // case CipherEnum.Ff3_1Fpe:
-                    return true;
-            }
-            return false;
-        }
-
-
-        public static bool IsWrapCipher(this CipherEnum cipher)
-        {
-            switch (cipher)
-            {
-                case CipherEnum.AesWrapPad:
-                case CipherEnum.AriaWrapPad:
-                case CipherEnum.CamelliaWrap:
-                case CipherEnum.Des3Wrap:
-                case CipherEnum.DstuWrap:
-                case CipherEnum.RC2Wrap:
-                case CipherEnum.Rfc3211Wrap:
-                case CipherEnum.Rfc3394Wrap:
-                case CipherEnum.Rfc5649Wrap:
-                case CipherEnum.SeedWrap:
-                    return true;
-            }
-
-            return false;
-        }
-
-
         /// <summary>
         /// parses pipe semicolon separated pipe string to CipherList
         /// </summary>
@@ -329,14 +291,11 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             return cipherList.ToArray();
         }
 
-
-
         public static CipherEnum[] FromString(string pipeText)
         {
             CipherPipe cp = new CipherPipe(pipeText);
             return cp.InPipe;
         }
-
 
     }
 

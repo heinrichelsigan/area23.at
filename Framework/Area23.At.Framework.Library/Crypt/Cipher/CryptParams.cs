@@ -11,7 +11,6 @@ using System.Windows.Controls;
 namespace Area23.At.Framework.Library.Crypt.Cipher
 {
 
-
     /// <summary>
     /// CryptParams parameters for encryption algorithm engine
     /// </summary>
@@ -39,12 +38,9 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
         public CipherEnum Cipher { get; set; }
 
-        public string AlgorithmName
-        {
-            get => Cipher.ToString();
-            // don't use the setter
-            private set => Cipher = (CipherEnum)Enum.Parse(typeof(CipherEnum), value);
-        }
+        public AeadCipherEnum AeadCipher { get; set; }
+
+        public WrapCipherEnum WrapCipher { get; set; }
 
         public string Key { get; set; }
 
@@ -90,10 +86,11 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         public CryptParams()
         {
             Cipher = CipherEnum.Aes;
+            AeadCipher = AeadCipherEnum.AesCcm;
+            WrapCipher = WrapCipherEnum.AesWrapPad;
             Size = 256;
             KeyLen = 32;
             IvLen = 32;
-            Mode = "ECB";
             CMode2 = CipherMode2.ECB;
             BlockCipher = new AesEngine();
             KeyHashing = KeyHash.Hex;
@@ -111,6 +108,18 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
 
+        public CryptParams(AeadCipherEnum cipherAlgo) : this()
+        {
+            AeadCipher = cipherAlgo;
+            // SetCipherEngine(cipherAlgo);
+        }
+
+        public CryptParams(WrapCipherEnum cipherAlgo) : this()
+        {
+            WrapCipher = cipherAlgo;
+            // SetCipherEngine(cipherAlgo);
+        }
+
         public CryptParams(CipherEnum cipherAlgo, string key, string hash, KeyHash keyHash, CipherMode2 cmode = CipherMode2.ECB) :
             this()
         {
@@ -121,7 +130,36 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             keyed = Encoding.UTF8.GetBytes(Key);
             hashed = Encoding.UTF8.GetBytes(Hash);
             CMode2 = cmode;
-            Mode = cmode.ToString();
+
+            // SetCipherEngine(cipherAlgo);
+            CipherParameters = SetCipherParameters(false);
+        }
+
+        public CryptParams(AeadCipherEnum cipherAlgo, string key, string hash, KeyHash keyHash, CipherMode2 cmode = CipherMode2.ECB) :
+            this()
+        {
+            AeadCipher = cipherAlgo;
+            Key = key;
+            KeyHashing = keyHash;
+            Hash = (string.IsNullOrEmpty(hash)) ? keyHash.Hash(key) : hash;
+            keyed = Encoding.UTF8.GetBytes(Key);
+            hashed = Encoding.UTF8.GetBytes(Hash);
+            CMode2 = cmode;
+
+            // SetCipherEngine(cipherAlgo);
+            CipherParameters = SetCipherParameters(false);
+        }
+
+        public CryptParams(WrapCipherEnum cipherAlgo, string key, string hash, KeyHash keyHash, CipherMode2 cmode = CipherMode2.ECB) :
+         this()
+        {
+            WrapCipher = cipherAlgo;
+            Key = key;
+            KeyHashing = keyHash;
+            Hash = (string.IsNullOrEmpty(hash)) ? keyHash.Hash(key) : hash;
+            keyed = Encoding.UTF8.GetBytes(Key);
+            hashed = Encoding.UTF8.GetBytes(Hash);
+            CMode2 = cmode;
 
             // SetCipherEngine(cipherAlgo);
             CipherParameters = SetCipherParameters(false);
@@ -172,7 +210,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         {
             Size = (blockSize < 1) ? 256 : blockSize;
             KeyLen = (keyLen < 1) ? 32 : keyLen;
-            IvLen = (ivLen < 0) ? 32 : ivLen;
+            IvLen = (ivLen < 1) ? 32 : ivLen;
             if (KeyLen > 0)
                 keyed = keyed.StretchCutToLength(KeyLen);
             if (IvLen > 0)
@@ -188,6 +226,5 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
 
 
     }
-
 
 }

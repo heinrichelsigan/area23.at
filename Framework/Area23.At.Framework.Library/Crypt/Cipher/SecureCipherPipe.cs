@@ -23,7 +23,6 @@ using System.Text;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
 {
 
-
     /// <summary>
     /// Provides a simple crypt pipe for <see cref="CipherEnum"/>
     /// </summary>
@@ -71,6 +70,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
 
         protected string cipherKeyHash; // this is the hash of the user key, e.g. email address, which is used to generate the pipe and the keys for each stage in pipe
 
+
         public new string PipeFullExtension
         {
             get
@@ -98,7 +98,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
             inPipe = (new List<CipherEnum>()).ToArray();
             encodeType = EncodingType.Base64;
             zType = ZipType.GZip;
-            CMode2 = CiffreMode.defaultCipherMode2;
+            CMode2 = CipherMode2.ECB;
         }
 
 
@@ -197,8 +197,10 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     CipherEnum cipherEnm = CipherEnumExtensions.ByteCipherDict[cb];
                     pipeList.Add(cipherEnm);
 
-                    Util.Area23Log.LogOriginMsg("SecureCipherPipe",
+                    Area23Log.LogOriginMsg("SecureCipherPipe",
                         "keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm, 2);
+                    if (!Constants.NOLog)
+                        Console.Out.WriteLine("keybyts[" + i + "]=" + keyBytes[i] + " byte cb = " + (int)cb + " CipherEnum: " + cipherEnm);
                     j++;
                 }
             }
@@ -221,7 +223,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
         /// <param name="cmode2"><see cref="CipherMode2"/></param>
         /// <param name="streamCiopher"></param>
         public SecureCipherPipe(string keyHash, CipherMode2 cmode2, bool streamCiopher = false)
-            : this(CryptHelper.GetKeyBytesSingle(keyHash, 16), Constants.PIPE_MAX_LEN, cmode2, streamCiopher)
+            : this(CryptHelper.GetKeyBytesSingle(keyHash, Constants.PIPE_KEY_HASH_LEN), Constants.PIPE_MAX_LEN, cmode2, streamCiopher)
         {
             cipherKeyHash = keyHash;
             cipherKey = cipherKeyHash;
@@ -232,14 +234,15 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
         /// SecureCipherPipe ctor with only key
         /// </summary>
         /// <param name="key"></param>
-        /// <param name="streamCiopher"></param>
-        public SecureCipherPipe(string key, bool streamCiopher = false)
-            : this(key, CipherMode2.ECB, streamCiopher)
+        /// <param name="verbose"></param>
+        public SecureCipherPipe(string key, bool verbose = false)
+            : this(key, CipherMode2.ECB, verbose)
         {
             cipherKeyHash = key;
             cipherKey = cipherKeyHash;
             cipherHash = "";
         }
+
 
         public SecureCipherPipe(CipherPipe ciphPipe) : this()
         {
@@ -247,7 +250,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
             {
                 this.inPipe = ciphPipe.InPipe;
                 this.cipherKeyHash = ciphPipe.cipherKey;
-                this.includeStremCiphers = ciphPipe.includeStremCiphers;
                 this.cipherKey = ciphPipe.cipherKey;
                 this.cipherHash = "";
                 this.CMode = ciphPipe.CMode;
@@ -264,7 +266,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                 this.inPipe = sCiphPipe.InPipe;
                 this.cipherKeyHash = sCiphPipe.cipherKey;
                 this.cipherKey = sCiphPipe.cipherKey;
-                this.includeStremCiphers = sCiphPipe.includeStremCiphers;
                 this.cipherHash = "";
                 this.CMode = sCiphPipe.CMode;
                 this.CMode2 = sCiphPipe.CMode2;
@@ -291,7 +292,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
         public new SecureCipherPipe FromJson(string json)
         {
             SecureCipherPipe pipe = JsonConvert.DeserializeObject<SecureCipherPipe>(json);
-            if (pipe == null)
+            if (pipe != null)
             {
                 this.inPipe = pipe.InPipe;
                 this.encodeType = pipe.EncodeType;
@@ -345,27 +346,27 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     encryptBytes = (new Block.ZenMatrix2(secretKey, secretKey, false)).Encrypt(inBytes);
                     break;
 
-                case CipherEnum.AesCcm:
-                case CipherEnum.AesGcm:
-                case CipherEnum.Ascon:
-                case CipherEnum.AsconAead128:
-                case CipherEnum.ChachaPoly:
-                    // case CipherEnum.Ff3_1Fpe: 
-                    encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
-                    break;
+                // case CipherEnum.AesCcm:
+                // case CipherEnum.AesGcm:
+                // case CipherEnum.Ascon:
+                // case CipherEnum.AsconAead128:
+                // case CipherEnum.ChachaPoly:
+                // case CipherEnum.Ff3_1Fpe: 
+                //  encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
+                //  break;
 
-                case CipherEnum.AesWrapPad:
-                case CipherEnum.AriaWrapPad:
-                case CipherEnum.CamelliaWrap:
-                case CipherEnum.Des3Wrap:
-                case CipherEnum.DstuWrap:
-                case CipherEnum.RC2Wrap:
-                case CipherEnum.Rfc3211Wrap:
-                case CipherEnum.Rfc3394Wrap:
-                case CipherEnum.Rfc5649Wrap:
-                case CipherEnum.SeedWrap:
-                    encryptBytes = new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
-                    break;
+                // case CipherEnum.AesWrapPad:
+                // case CipherEnum.AriaWrapPad:
+                // case CipherEnum.CamelliaWrap:
+                // case CipherEnum.Des3Wrap:
+                // case CipherEnum.DstuWrap:
+                // case CipherEnum.RC2Wrap:
+                // case CipherEnum.Rfc3211Wrap:
+                // case CipherEnum.Rfc3394Wrap:
+                // case CipherEnum.Rfc5649Wrap:
+                // case CipherEnum.SeedWrap:
+                //  encryptBytes =  new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
+                //  break;
 
 
                 case CipherEnum.ChaCha:
@@ -437,27 +438,27 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     decryptBytes = (new Block.ZenMatrix2(secretKey, secretKey, false)).Decrypt(cipherBytes);
                     break;
 
-                case CipherEnum.AesCcm:
-                case CipherEnum.AesGcm:
-                case CipherEnum.Ascon:
-                case CipherEnum.AsconAead128:
-                case CipherEnum.ChachaPoly:
-                    // case CipherEnum.Ff3_1Fpe: 
-                    decryptBytes = new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
-                    break;
+                // case CipherEnum.AesCcm:
+                // case CipherEnum.AesGcm:
+                // case CipherEnum.Ascon:
+                // case CipherEnum.AsconAead128:
+                // case CipherEnum.ChachaPoly:
+                // case CipherEnum.Ff3_1Fpe: 
+                //  decryptBytes =  new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
+                //  break;
 
-                case CipherEnum.AesWrapPad:
-                case CipherEnum.AriaWrapPad:
-                case CipherEnum.CamelliaWrap:
-                case CipherEnum.Des3Wrap:
-                case CipherEnum.DstuWrap:
-                case CipherEnum.RC2Wrap:
-                case CipherEnum.Rfc3211Wrap:
-                case CipherEnum.Rfc3394Wrap:
-                case CipherEnum.Rfc5649Wrap:
-                case CipherEnum.SeedWrap:
-                    decryptBytes = new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);
-                    break;
+                // case CipherEnum.AesWrapPad:
+                // case CipherEnum.AriaWrapPad:
+                // case CipherEnum.CamelliaWrap:
+                // case CipherEnum.Des3Wrap:
+                // case CipherEnum.DstuWrap:
+                // case CipherEnum.RC2Wrap:
+                // case CipherEnum.Rfc3211Wrap:
+                // case CipherEnum.Rfc3394Wrap:
+                // case CipherEnum.Rfc5649Wrap:
+                // case CipherEnum.SeedWrap:
+                //  decryptBytes = new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);                    
+                //  break;
 
 
                 case CipherEnum.ChaCha:
@@ -821,8 +822,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
 
         #endregion multiple rounds en-de-cryption
 
-
     }
-
 
 }

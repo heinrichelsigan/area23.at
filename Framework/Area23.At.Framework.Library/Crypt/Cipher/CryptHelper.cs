@@ -10,7 +10,6 @@ using System.Text;
 namespace Area23.At.Framework.Library.Crypt.Cipher
 {
 
-
     /// <summary>
     /// static class CryptHelper provides static helper methods for encryption / decryption
     /// </summary>
@@ -258,8 +257,6 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
         */
     }
-
-
 
 }
 

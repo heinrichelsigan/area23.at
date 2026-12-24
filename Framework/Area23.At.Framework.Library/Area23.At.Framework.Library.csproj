@@ -183,6 +183,7 @@
     <Compile Include="Cqr\Msg\IMsgAble.cs" />
     <Compile Include="Cqr\Msg\SerType.cs" />
     <Compile Include="Crypt\CException.cs" />
+    <Compile Include="Crypt\Cipher\WraoCipherEnum.cs" />
     <Compile Include="Crypt\Cipher\Aead\AeadCipher.cs" />
     <Compile Include="Crypt\Cipher\Asymmetric\DH.cs" />
     <Compile Include="Crypt\Cipher\Asymmetric\Dsa.cs" />
@@ -193,9 +194,9 @@
     <Compile Include="Crypt\Cipher\Block\Des3Net.cs" />
     <Compile Include="Crypt\Cipher\Block\ZenMatrix.cs" />
     <Compile Include="Crypt\Cipher\Block\ZenMatrix2.cs" />
+    <Compile Include="Crypt\Cipher\AeadCipherEnum.cs" />
     <Compile Include="Crypt\Cipher\CipherMode2.cs" />
     <Compile Include="Crypt\Cipher\CipherPipe.cs" />
-    <Compile Include="Crypt\Cipher\ParamStruct.cs" />
     <Compile Include="Crypt\Cipher\Stream\StreamCipherBC.cs" />
     <Compile Include="Crypt\Cipher\SecureCipherPipe.cs" />
     <Compile Include="Crypt\Cipher\Wrap\WrapCipher.cs" />
@@ -283,9 +284,7 @@
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Crypt\Cipher\Symmetric\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Properties\fortune_u8.txt" />
   </ItemGroup>
