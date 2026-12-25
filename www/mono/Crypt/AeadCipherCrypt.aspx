@@ -68,7 +68,7 @@
                 </span>                
                 <span class="centerSpan" style="margin-left: 2px; max-width: 600px; min-width: 520px;">
                     <asp:TextBox ID="TextBox_IV" runat="server" ClientIDMode="Static"
-                        ToolTip="key generated hash" Text="" MaxLength="256"  Width="560px" style="width: 560px; max-width: 580px" />
+                        ToolTip="key generated hash" ReadOnly="true" Text="" MaxLength="256"  Width="560px" style="width: 560px; max-width: 580px" />
                 </span>                
                 <span class="rightSpan" style="width: 136px; min-width: 96px; max-width: 144px">
                     <asp:Button ID="Button_SetPipe" runat="server" ClientIDMode="Static"  Text="set pipe" 
