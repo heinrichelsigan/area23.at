@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace Area23.At.Framework.Library.Crypt.Cipher
+namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
 {
 
 
@@ -11,7 +11,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
     /// CipherEnum maps BlockCipher algorithms <see cref="Org.BouncyCastle.Crypto.IBlockCipher"/>
     /// </summary>
     [Serializable]
-    [DefaultValue("AesWrap")]
+    [DefaultValue("AesWrapPad")]
     public enum WrapCipherEnum : byte
     {
 
@@ -60,7 +60,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             {
                 Dictionary<byte, WrapCipherEnum> hexCipherDict = new Dictionary<byte, WrapCipherEnum>();
                 foreach (WrapCipherEnum cipher in WrapCipherEnumExtensions.GetCipherTypes())
-                    hexCipherDict.Add((byte)((int)cipher), cipher);
+                    hexCipherDict.Add((byte)((int)cipher % GetCipherTypes().Length), cipher);
                 return hexCipherDict;
 
             }

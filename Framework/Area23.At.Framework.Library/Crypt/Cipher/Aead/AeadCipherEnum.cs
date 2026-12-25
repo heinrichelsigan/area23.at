@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace Area23.At.Framework.Library.Crypt.Cipher
+namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
 {
 
     /// <summary>
@@ -30,7 +30,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
     /// </summary>
     public static class AeadCipherEnumExtensions
     {
-        public static readonly string CipherExtensionString = "GMnYP";
+        public static readonly string CipherExtensionString = "MGnYP";
 
         public static AeadCipherEnum[] GetCipherTypes(bool symmetricOnly = true)
         {
@@ -50,7 +50,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
             {
                 Dictionary<byte, AeadCipherEnum> hexCipherDict = new Dictionary<byte, AeadCipherEnum>();
                 foreach (AeadCipherEnum cipher in AeadCipherEnumExtensions.GetCipherTypes())
-                    hexCipherDict.Add((byte)((int)cipher), cipher);
+                    hexCipherDict.Add((byte)((int)cipher % GetCipherTypes().Length), cipher);
                 return hexCipherDict;
             }
 
@@ -79,7 +79,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 default: break;
             }
 
-            return 'A';
+            return 'M';
         }
 
         public static string PrintCipherType(this AeadCipherEnum cipher)
@@ -117,11 +117,11 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         }
 
 
-        //public static AeadCipherEnum[] FromString(string pipeText)
-        //{
-        //    CipherPipe cp = new CipherPipe(pipeText);
-        //    return cp.InPipe;
-        //}
+        public static AeadCipherEnum[] FromString(string pipeText)
+        {
+            AeadCipherPipe cp = new AeadCipherPipe(pipeText);
+            return cp.InPipe;
+        }
 
     }
 

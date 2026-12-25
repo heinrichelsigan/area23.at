@@ -48,6 +48,17 @@ namespace Area23.At.Mono.Crypt
                 {
                     Reset_TextBox_IV((string)Session[Constants.AES_ENVIROMENT_KEY]);
                 }
+                else
+                {
+                    string keyText = Request.UserHostName;
+                    if (string.IsNullOrEmpty(keyText) || keyText.Length < 5)
+                        keyText = Request.UserHostAddress;
+                    if (!string.IsNullOrEmpty(keyText) && keyText.Length > 3)
+                    {
+                        this.TextBox_Key.Text = keyText;
+                        Reset_TextBox_IV(keyText);
+                    }
+                }
                 Session[Constants.PIPE_LAST_OPERATION] = "void";
                 SetBackgroundPicture("../res/img/crypt/AesImproveBG.gif", Color.Black);
             }

@@ -13,7 +13,6 @@ using System;
 namespace Area23.At.Framework.Library.Crypt.Cipher.Block
 {
 
-
     /// <summary>
     /// Generic CryptBounceCastle Encryption / Decryption class
     /// supports <see cref="CamelliaEngine"/>, <see cref="Gost28147Engine"/>, <see cref="RC2Engine"/>,
@@ -91,6 +90,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
 
         public CipherMode2 CMode { get; private set; }
 
+        ICipherParameters CipherParameters;
+
         #endregion properties
 
         #region ctor_init_gen
@@ -111,23 +112,197 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Block
             InitKeys();
         }
 
+        /// <summary>
+        /// CryptBounceCastle constructor with <see cref="CryptParams"/> as argument
+        /// set <see cref="ICipherParameters">CipherParameters</see>
+        /// and <see cref="IBlockCipher">CryptoBlockCipher</see>
+        /// </summary>
+        /// <param name="cryptParams"><see cref="CryptParams"/></param>
+        public CryptBounceCastle(CryptParams cparams)
+        {
+            int ssize = cparams.Size;
+            switch (cparams.Cipher)
+            {
+                case CipherEnum.Aes:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.AesEngine();
+                    break;
+                case CipherEnum.AesLight:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 32, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.AesLightEngine();
+                    break;
+                // case CipherEnum.AesNet: // TODO: Implement interface IBlockCipher in AesNet                    
+                //      CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.AesEngine();
+                //      break;
+                case CipherEnum.Aria:
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(256, 32, 32, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.AriaEngine();
+                    break;
+                case CipherEnum.BlowFish:
+                    ssize = 64;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 8, 8, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.BlowfishEngine();
+                    break;
+                case CipherEnum.Fish2:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.TwofishEngine();
+                    break;
+                case CipherEnum.Fish3:
+                    ssize = 512;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 64, 32, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.ThreefishEngine(ssize);
+                    break;
+                case CipherEnum.Camellia:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.CamelliaEngine();
+                    break;
+                case CipherEnum.CamelliaLight:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.CamelliaLightEngine();
+                    break;
+                case CipherEnum.Cast5:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Cast5Engine();
+                    break;
+                case CipherEnum.Cast6:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 32, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Cast6Engine();
+                    break;
+                case CipherEnum.Des:
+                    ssize = 64;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 8, 8, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.DesEngine();
+                    break;
+                case CipherEnum.Des3:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 8, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.DesEdeEngine();
+                    break;
+                // case CipherEnum.Des3Net: // TODO: implement IBlockCipher in Des3Net
+                //  CipherParameters = cparams.SetBlockSizeKeyIvLen(128, 16, 8);
+                //  ryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.DesEdeEngine();
+                //  break;
+                case CipherEnum.Dstu7624:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Dstu7624Engine(ssize);
+                    break;
+                case CipherEnum.Gost28147:
+                    ssize = 256;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.Gost28147Engine();
+                    break;
+                case CipherEnum.Idea:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.IdeaEngine();
+                    break;
+                case CipherEnum.Noekeon:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.NoekeonEngine();
+                    break;
+                case CipherEnum.RC2:
+                    ssize = 256;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 32, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC2Engine();
+                    break;
+                case CipherEnum.RC532:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC532Engine();
+                    break;
+                case CipherEnum.RC564:
+                    ssize = 64;
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    byte[] keyd = ((KeyParameter)CipherParameters).GetKey();
+                    RC5Parameters rcParams = new RC5Parameters(keyd, 2);
+                    CipherParameters = rcParams;
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC564Engine();
+                    break;
+                case CipherEnum.RC6:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RC6Engine();
+                    break;
+                case CipherEnum.Rijndael:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.RijndaelEngine();
+                    break;
+                case CipherEnum.Seed:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.SeedEngine();
+                    break;
+                case CipherEnum.Serpent:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.SerpentEngine();
+                    break;
+                case CipherEnum.SM4:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.SM4Engine();
+                    break;
+                case CipherEnum.SkipJack:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.SkipjackEngine();
+                    break;
+                case CipherEnum.Tea:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.TeaEngine();
+                    break;
+                case CipherEnum.Tnepres:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 32, 32, false);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.TnepresEngine();
+                    break;
+                case CipherEnum.XTea:
+                    ssize = 128;
+                    CipherParameters = cparams.SetBlockSizeKeyIvLen(ssize, 16, 16, true);
+                    CryptoBlockCipher = new Org.BouncyCastle.Crypto.Engines.XteaEngine();
+                    break;
+                // case CipherEnum.ZenMatrix:
+                //     CipherParameters = cparams.SetBlockSizeKeyIvLen(16, 16, 16);
+                //     CryptoBlockCipher = new ZenMatrix(Size);
+                //     break;
+                // case CipherEnum.ZenMatrix2:
+                //     // throw new NotImplementedException("ZenMatrix2 IBlockCipher interface not implemented");)
+                //     CipherParameters = cparams.SetBlockSizeKeyIvLen(256, 256, 256);
+                //     CryptoBlockCipher = new ZenMatrix2();
+                //     break;
+                default:
+                    CipherParameters = cparams.SetCipherParameters(true);
+                    CryptoBlockCipher = new AesEngine();
+                    break;
+            }
+
+            if (cparams.Cipher == CipherEnum.Fish3)
+                Size = ssize;
+            else
+                Size = Math.Min(ssize, CryptoBlockCipher.GetBlockSize());
+        }
+
+
 
         /// <summary>
         /// Generic CryptBounceCastle constructor
         /// </summary>
         /// <param name="cparams">parameters to crypt</param>
         /// <param name="init">init <see cref="CryptBounceCastle"/> first time with a new key</param>
-        public CryptBounceCastle(CryptParams cparams, bool init = true)
+        public CryptBounceCastle(CryptParams cparams, bool init = true) : this(cparams)
         {
-            CryptoBlockCipher = cparams.BlockCipher == null ? new AesEngine() : cparams.BlockCipher;
             if (CryptoBlockCipher.AlgorithmName == "RC564" || CryptoBlockCipher.AlgorithmName == "RC5-64")
                 CryptoBlockCipher = new RC564Engine();
             CryptoBlockCipherPadding = new ZeroBytePadding();
             KeyLen = cparams.KeyLen;
             IvLen = cparams.IvLen;
             Size = Math.Min(cparams.Size, CryptoBlockCipher.GetBlockSize());
-
-            Mode = cparams.Mode;
             CMode = cparams.CMode2;
 
             if (init)
