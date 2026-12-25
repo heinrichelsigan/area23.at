@@ -58,16 +58,16 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         XSalsa20 = 0x27,
 
         // AEADCipher
-        // AesCcm = 0x28,
-        // AesGcm = 0x29,
-        // Ascon = 0x2a,
-        // ChachaPoly = 0x2b,
+        AesCcm = 0x28,
+        AesGcm = 0x29,
+        Ascon = 0x2a,
+        ChachaPoly = 0x2b,
+        AsconAead128 = 0x2c,
 
         // WrapCipher
-        // AesWrapPad = 0x2c,
-        // Des3Wrap = 0x2d,
-        // SeedWrap = 0x2e,
-        // Rfc3394Wrap = 0x2f,
+        AesWrapPad = 0x2d,
+        Des3Wrap = 0x2e,
+        SeedWrap = 0x2f,
 
         // non bc classical implemented algorithms
         Des3Net = 0x30,
@@ -75,14 +75,13 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         ZenMatrix2 = 0x32,
 
         // several other wrap and few aead ciphers
-        // CamelliaWrap = 0x33,
-        // AriaWrapPad = 0x34,
-        // DstuWrap = 0x35,
-        // RC2Wrap = 0x36,
-
-        // AsconAead128 = 0x37,
-        // Rfc3211Wrap = 0x38,
-        // Rfc5649Wrap = 0x39,
+        CamelliaWrap = 0x33,
+        AriaWrapPad = 0x34,
+        DstuWrap = 0x35,
+        RC2Wrap = 0x36,
+        Rfc3211Wrap = 0x37,
+        Rfc3394Wrap = 0x38,
+        Rfc5649Wrap = 0x39,
 
         // Ff3_1Fpe = 0x3a, 
 
@@ -148,80 +147,80 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         {
             switch (cipher)
             {
-                case CipherEnum.Aes: return 'A';
-                case CipherEnum.AesLight: return 'L';
-                case CipherEnum.Aria: return 'a';
+                case CipherEnum.Aes:            return 'A';
+                case CipherEnum.AesLight:       return 'L';
+                case CipherEnum.Aria:           return 'a';
 
-                case CipherEnum.BlowFish: return 'b';
-                case CipherEnum.Fish2: return 'f';
-                case CipherEnum.Fish3: return 'F';
+                case CipherEnum.BlowFish:       return 'b';
+                case CipherEnum.Fish2:          return 'f';
+                case CipherEnum.Fish3:          return 'F';
                 // case CipherEnum.ThreeFish256: return '3';
 
-                case CipherEnum.Camellia: return 'C';
-                case CipherEnum.CamelliaLight: return 'l';
-                case CipherEnum.Cast5: return 'c';
-                case CipherEnum.Cast6: return '6';
+                case CipherEnum.Camellia:       return 'C';
+                case CipherEnum.CamelliaLight:  return 'l';
+                case CipherEnum.Cast5:          return 'c';
+                case CipherEnum.Cast6:          return '6';
 
-                case CipherEnum.Des: return '$';
-                case CipherEnum.Des3: return 'D';
-                case CipherEnum.Dstu7624: return 'd';
+                case CipherEnum.Des:            return '$';
+                case CipherEnum.Des3:           return 'D';
+                case CipherEnum.Dstu7624:       return 'd';
 
-                case CipherEnum.Gost28147: return 'g';
-                case CipherEnum.Idea: return 'I';
-                case CipherEnum.Noekeon: return 'N';
+                case CipherEnum.Gost28147:      return 'g';
+                case CipherEnum.Idea:           return 'I';
+                case CipherEnum.Noekeon:        return 'N';
 
-                case CipherEnum.RC2: return '2';
-                case CipherEnum.RC532: return '5';
-                case CipherEnum.RC564: return 'R';
-                case CipherEnum.RC6: return 'r';
+                case CipherEnum.RC2:            return '2';
+                case CipherEnum.RC532:          return '5';
+                case CipherEnum.RC564:          return 'R';
+                case CipherEnum.RC6:            return 'r';
 
-                case CipherEnum.Seed: return 's';
-                case CipherEnum.Serpent: return 'S';
-                case CipherEnum.SM4: return '4';
-                case CipherEnum.SkipJack: return 'J';
+                case CipherEnum.Seed:           return 's';
+                case CipherEnum.Serpent:        return 'S';
+                case CipherEnum.SM4:            return '4';
+                case CipherEnum.SkipJack:       return 'J';
 
-                case CipherEnum.Tea: return 't';
-                case CipherEnum.Tnepres: return 'T';
-                case CipherEnum.Rijndael: return 'j';
-                case CipherEnum.XTea: return 'X';
+                case CipherEnum.Tea:            return 't';
+                case CipherEnum.Tnepres:        return 'T';
+                case CipherEnum.Rijndael:       return 'j';
+                case CipherEnum.XTea:           return 'X';
 
-                case CipherEnum.ZenMatrix: return 'z';
+                case CipherEnum.ZenMatrix:      return 'z';
 
-                case CipherEnum.ChaCha: return '0';
-                case CipherEnum.ChaCha7539: return '7';
-                case CipherEnum.Salsa20: return '8';
-                case CipherEnum.XChaCha20: return '9';
-                case CipherEnum.XSalsa20: return 'x';
-                case CipherEnum.HC128: return 'h';
-                case CipherEnum.HC256: return 'H';
-                case CipherEnum.Isaac: return 'i';
-                case CipherEnum.RC4: return 'B';
-                case CipherEnum.Vmpc: return 'v';
-                case CipherEnum.VmpcKsa3: return 'V';
+                case CipherEnum.ChaCha:         return '0';
+                case CipherEnum.ChaCha7539:     return '7';
+                case CipherEnum.Salsa20:        return '8';
+                case CipherEnum.XChaCha20:      return '9';
+                case CipherEnum.XSalsa20:       return 'x';
+                case CipherEnum.HC128:          return 'h';
+                case CipherEnum.HC256:          return 'H';
+                case CipherEnum.Isaac:          return 'i';
+                case CipherEnum.RC4:            return 'B';
+                case CipherEnum.Vmpc:           return 'v';
+                case CipherEnum.VmpcKsa3:       return 'V';
 
-                // case CipherEnum.AesCcm:         return 'M';
-                // case CipherEnum.AesGcm:         return 'G';
-                // case CipherEnum.Ascon:          return 'n';
-                // case CipherEnum.ChachaPoly:     return 'P';
+                case CipherEnum.AesCcm:         return 'M';
+                case CipherEnum.AesGcm:         return 'G';
+                case CipherEnum.Ascon:          return 'n';
+                case CipherEnum.ChachaPoly:     return 'P';
 
-                // case CipherEnum.AesWrapPad:     return 'p';
-                // case CipherEnum.Des3Wrap:       return 'w';
-                // case CipherEnum.SeedWrap:       return 'W';
-                // case CipherEnum.Rfc3394Wrap:    return 'U';
+                case CipherEnum.AesWrapPad:     return 'p';
+                case CipherEnum.Des3Wrap:       return 'w';
+                case CipherEnum.SeedWrap:       return 'W';
+                case CipherEnum.Rfc3394Wrap:    return 'U';
 
 
-                case CipherEnum.ZenMatrix2: return 'Z';
-                case CipherEnum.AesNet: return 'E';
-                case CipherEnum.Des3Net: return 'e';
+                case CipherEnum.ZenMatrix2:     return 'Z';
+                case CipherEnum.AesNet:         return 'E';
+                case CipherEnum.Des3Net:        return 'e';
 
-                // case CipherEnum.CamelliaWrap:   return 'K';
-                // case CipherEnum.AriaWrapPad:    return 'k';
-                // case CipherEnum.DstuWrap:       return 'O';
-                // case CipherEnum.RC2Wrap:        return 'o';
+                case CipherEnum.CamelliaWrap:   return 'K';
+                case CipherEnum.AriaWrapPad:    return 'k';
+                case CipherEnum.DstuWrap:       return 'O';
+                case CipherEnum.RC2Wrap:        return 'o';
 
-                // case CipherEnum.Rfc3211Wrap: return 'x';
-                // case CipherEnum.Rfc5649Wrap: return 'X';
-                // case CipherEnum.AsconAead128: return 'Y';
+                case CipherEnum.Rfc3211Wrap:    return 'x';
+                case CipherEnum.Rfc5649Wrap:    return 'X';
+                case CipherEnum.AsconAead128:   return 'Y';
                 // case CipherEnum.Ff3_1Fpe:    return 'y';
 
 
@@ -259,10 +258,31 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
                 case CipherEnum.Vmpc:
                 case CipherEnum.VmpcKsa3:
                     return true;
+                default:
+                    return false;
             }
-            return false;
         }
 
+
+        public static bool IsAeadCipher(this CipherEnum cipher)
+        {
+            switch (cipher)
+            {
+                case CipherEnum.AesCcm:
+                case CipherEnum.AesGcm:
+                case CipherEnum.Ascon:
+                case CipherEnum.AsconAead128:
+                case CipherEnum.ChachaPoly:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        public static bool IsWrapCipher(this CipherEnum cipher)
+        {
+            return (cipher.ToString().Contains("Wrap") || cipher.ToString().Contains("wrap"));
+        }
 
         /// <summary>
         /// parses pipe semicolon separated pipe string to CipherList

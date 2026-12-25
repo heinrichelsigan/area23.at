@@ -204,6 +204,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher
         public ICipherParameters SetCipherParameters(bool keyOnly = false)
         {
             KeyParameter keyParam = new KeyParameter(keyed);
+
             if (keyOnly)
                 CipherParameters = keyParam;
             else

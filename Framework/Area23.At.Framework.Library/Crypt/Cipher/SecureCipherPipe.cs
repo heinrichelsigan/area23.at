@@ -346,27 +346,27 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     encryptBytes = (new Block.ZenMatrix2(secretKey, secretKey, false)).Encrypt(inBytes);
                     break;
 
-                // case CipherEnum.AesCcm:
-                // case CipherEnum.AesGcm:
-                // case CipherEnum.Ascon:
-                // case CipherEnum.AsconAead128:
-                // case CipherEnum.ChachaPoly:
-                // case CipherEnum.Ff3_1Fpe: 
-                //  encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
-                //  break;
+                case CipherEnum.AesCcm:
+                case CipherEnum.AesGcm:
+                case CipherEnum.Ascon:
+                case CipherEnum.AsconAead128:
+                case CipherEnum.ChachaPoly:
+                    // case CipherEnum.Ff3_1Fpe: 
+                    encryptBytes = new Aead.AeadCipher(cpParams, true).Encrypt(inBytes);
+                    break;
 
-                // case CipherEnum.AesWrapPad:
-                // case CipherEnum.AriaWrapPad:
-                // case CipherEnum.CamelliaWrap:
-                // case CipherEnum.Des3Wrap:
-                // case CipherEnum.DstuWrap:
-                // case CipherEnum.RC2Wrap:
-                // case CipherEnum.Rfc3211Wrap:
-                // case CipherEnum.Rfc3394Wrap:
-                // case CipherEnum.Rfc5649Wrap:
-                // case CipherEnum.SeedWrap:
-                //  encryptBytes =  new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
-                //  break;
+                case CipherEnum.AesWrapPad:
+                case CipherEnum.AriaWrapPad:
+                case CipherEnum.CamelliaWrap:
+                case CipherEnum.Des3Wrap:
+                case CipherEnum.DstuWrap:
+                case CipherEnum.RC2Wrap:
+                case CipherEnum.Rfc3211Wrap:
+                case CipherEnum.Rfc3394Wrap:
+                case CipherEnum.Rfc5649Wrap:
+                case CipherEnum.SeedWrap:
+                    encryptBytes = new Wrap.WrapCipher(cpParams, true).Encrypt(inBytes);
+                    break;
 
 
                 case CipherEnum.ChaCha:
@@ -438,27 +438,27 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Symmetric
                     decryptBytes = (new Block.ZenMatrix2(secretKey, secretKey, false)).Decrypt(cipherBytes);
                     break;
 
-                // case CipherEnum.AesCcm:
-                // case CipherEnum.AesGcm:
-                // case CipherEnum.Ascon:
-                // case CipherEnum.AsconAead128:
-                // case CipherEnum.ChachaPoly:
-                // case CipherEnum.Ff3_1Fpe: 
-                //  decryptBytes =  new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
-                //  break;
+                case CipherEnum.AesCcm:
+                case CipherEnum.AesGcm:
+                case CipherEnum.Ascon:
+                case CipherEnum.AsconAead128:
+                case CipherEnum.ChachaPoly:
+                    // case CipherEnum.Ff3_1Fpe: 
+                    decryptBytes = new Aead.AeadCipher(cpParams, false).Decrypt(cipherBytes);
+                    break;
 
-                // case CipherEnum.AesWrapPad:
-                // case CipherEnum.AriaWrapPad:
-                // case CipherEnum.CamelliaWrap:
-                // case CipherEnum.Des3Wrap:
-                // case CipherEnum.DstuWrap:
-                // case CipherEnum.RC2Wrap:
-                // case CipherEnum.Rfc3211Wrap:
-                // case CipherEnum.Rfc3394Wrap:
-                // case CipherEnum.Rfc5649Wrap:
-                // case CipherEnum.SeedWrap:
-                //  decryptBytes = new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);                    
-                //  break;
+                case CipherEnum.AesWrapPad:
+                case CipherEnum.AriaWrapPad:
+                case CipherEnum.CamelliaWrap:
+                case CipherEnum.Des3Wrap:
+                case CipherEnum.DstuWrap:
+                case CipherEnum.RC2Wrap:
+                case CipherEnum.Rfc3211Wrap:
+                case CipherEnum.Rfc3394Wrap:
+                case CipherEnum.Rfc5649Wrap:
+                case CipherEnum.SeedWrap:
+                    decryptBytes = new Wrap.WrapCipher(cpParams, false).Decrypt(cipherBytes);
+                    break;
 
 
                 case CipherEnum.ChaCha:

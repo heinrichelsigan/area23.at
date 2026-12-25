@@ -73,8 +73,45 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
         /// <exception cref="ArgumentException"></exception>
         public void SetEngineParamsForWrapping(CryptParams cparams, bool forWrapping = true)
         {
-            wrapCipher = cparams.WrapCipher;
             blockSize = 8;
+
+            switch (cparams.Cipher)
+            {
+                case CipherEnum.AesWrapPad:
+                    cparams.WrapCipher = WrapCipherEnum.AesWrapPad;
+                    break;
+                case CipherEnum.AriaWrapPad:
+                    cparams.WrapCipher = WrapCipherEnum.AriaWrapPad;
+                    break;
+                case CipherEnum.CamelliaWrap:
+                    cparams.WrapCipher = WrapCipherEnum.CamelliaWrap;
+                    break;
+                case CipherEnum.Des3Wrap:
+                    cparams.WrapCipher = WrapCipherEnum.Des3Wrap;
+                    break;
+                case CipherEnum.DstuWrap:
+                    cparams.WrapCipher = WrapCipherEnum.DstuWrap;
+                    break;
+                case CipherEnum.RC2Wrap:
+                    cparams.WrapCipher = WrapCipherEnum.RC2Wrap;
+                    break;
+                case CipherEnum.Rfc3394Wrap:
+                    cparams.WrapCipher = WrapCipherEnum.Rfc3394Wrap;
+                    break;
+                case CipherEnum.Rfc3211Wrap:
+                    cparams.WrapCipher = WrapCipherEnum.Rfc3211Wrap;
+                    break;
+                case CipherEnum.Rfc5649Wrap:
+                    cparams.WrapCipher = WrapCipherEnum.Rfc5649Wrap;
+                    break;
+                case CipherEnum.SeedWrap:
+                    cparams.WrapCipher = WrapCipherEnum.SeedWrap;
+                    break;
+                default:
+                    break;
+            }
+
+            wrapCipher = cparams.WrapCipher;
 
             switch (cparams.WrapCipher)
             {
@@ -88,7 +125,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
                     break;
                 case WrapCipherEnum.CamelliaWrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 8, false);
-                    wrapEngine = new CamelliaWrapEngine(); break;
+                    wrapEngine = new CamelliaWrapEngine();
+                    break;
                 case WrapCipherEnum.Des3Wrap:
                     cipherParameters = cparams.SetBlockSizeKeyIvLen(128, 16, 8, !forWrapping);
                     wrapEngine = new DesEdeWrapEngine();
@@ -119,7 +157,8 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
                     break;
                 case WrapCipherEnum.SeedWrap:
                     cipherParameters = cparams.SetKeyIvLen(16, 8, false);
-                    wrapEngine = new SeedWrapEngine(); break;
+                    wrapEngine = new SeedWrapEngine();
+                    break;
                 default:
                     ArgumentException argEx =
                         new ArgumentException($"Unsupported wrap cipher {wrapCipher}", "cparams");
@@ -222,6 +261,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
 
             return EnDeCodeHelper.GetBytesTrimNulls(unwrapped);
         }
+
 
 
     }

@@ -98,6 +98,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
         public void ProcessAadBytes(byte[] inBytes, int inOff, int len) =>
             aeadCiph.ProcessAadBytes(inBytes, inOff, len);
 
+       
         /// <summary>Process a single byte of data.</summary>
         /// <param name="input">The byte to be processed.</param>
         /// <param name="outBytes">The output buffer.</param>
@@ -106,6 +107,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
         /// <exception cref="DataLengthException">If the output buffer is too small.</exception>
         public int ProcessByte(byte input, byte[] outBytes, int outOff) =>
             aeadCiph.ProcessByte(input, outBytes, outOff);
+
 
         /// <summary>Process a sequence of bytes from the input buffer.</summary>
         /// <param name="inBytes">The input buffer.</param>
@@ -117,7 +119,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
         /// <exception cref="DataLengthException">If the output buffer is too small.</exception>
         public int ProcessBytes(byte[] inBytes, int inOff, int len, byte[] outBytes, int outOff) =>
             aeadCiph.ProcessBytes(inBytes, inOff, len, outBytes, outOff);
-
+        
         /// <summary>Finish the operation, generating or verifying the MAC.</summary>
         /// <param name="outBytes">The output buffer for remaining data and/or MAC.</param>
         /// <param name="outOff">The offset into the output buffer.</param>
@@ -126,6 +128,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
         /// <exception cref="InvalidCipherTextException">If the MAC check fails.</exception>
         public int DoFinal(byte[] outBytes, int outOff) => aeadCiph.DoFinal(outBytes, outOff);
 
+       
         /// <summary>Return the Message Authentication Code (MAC) generated or verified by the cipher.</summary>
         /// <returns>A byte array containing the MAC Block.</returns>
         public byte[] GetMac() => aeadCiph.GetMac();
@@ -166,6 +169,28 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
         public AeadCipher(CryptParams cparams)
         {
             ICipherParameters cipherParameters = cparams.SetCipherParameters(true);
+            switch (cparams.Cipher)
+            {
+                case CipherEnum.AesCcm:
+                    cparams.AeadCipher = AeadCipherEnum.AesCcm;
+                    break;
+                case CipherEnum.AesGcm:
+                    cparams.AeadCipher = AeadCipherEnum.AesGcm;
+                    break;
+                case CipherEnum.Ascon:
+                    cparams.AeadCipher = AeadCipherEnum.Ascon;
+                    break;
+                case CipherEnum.AsconAead128:
+                    cparams.AeadCipher = AeadCipherEnum.AsconAead128;
+                    break;
+                case CipherEnum.ChachaPoly:
+                    cparams.AeadCipher = AeadCipherEnum.ChachaPoly;
+                    break;
+                default:
+                    break;
+            }
+
+
             switch (cparams.AeadCipher)
             {
                 case AeadCipherEnum.AesCcm:
@@ -195,6 +220,7 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
             }
 
             SetAllParams(cipherParameters);
+
         }
 
         /// <summary>
