@@ -16,19 +16,16 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Wrap
     {
 
         // WrapCipher
-        Des3Wrap = 0x2d,
-        SeedWrap = 0x2e,
-        Rfc3394Wrap = 0x2f,
-
-        // several other wrap and few aead ciphers
-        CamelliaWrap = 0x33,
-        AriaWrapPad = 0x34,
-        DstuWrap = 0x35,
-        RC2Wrap = 0x36,
-
-        AesWrapPad = 0x37,
-        Rfc3211Wrap = 0x38,
-        Rfc5649Wrap = 0x39,
+        AesWrapPad = 0x60,
+        Des3Wrap = 0x61,
+        SeedWrap = 0x62,
+        Rfc3394Wrap = 0x63,
+        CamelliaWrap = 0x64,
+        AriaWrapPad = 0x65,
+        DstuWrap = 0x66,
+        RC2Wrap = 0x67,
+        Rfc3211Wrap = 0x68,
+        Rfc5649Wrap = 0x69
 
         // None = 0xff
 

@@ -15,11 +15,11 @@ namespace Area23.At.Framework.Library.Crypt.Cipher.Aead
     {
 
         // AEADCipher
-        AesCcm = 0x28,
-        AesGcm = 0x29,
-        Ascon = 0x2a,
-        AsconAead128 = 0x2c,
-        ChachaPoly = 0x2b,
+        AesCcm = 0x40,
+        AesGcm = 0x41,
+        Ascon = 0x42,
+        AsconAead128 = 0x43,
+        ChachaPoly = 0x44
 
         // None = 0xff
 
