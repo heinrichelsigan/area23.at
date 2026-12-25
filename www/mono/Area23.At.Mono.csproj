@@ -483,9 +483,7 @@
     <Content Include="res\js\bc.js" />
     <Content Include="Settings\CacheTest.aspx" />
     <Content Include="Settings\Default.aspx" />
-    <AdditionalFiles Include="Settings\.htaccess">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </AdditionalFiles>
+    <Content Include="Settings\.htaccess" />
     <Content Include="Settings\Setting.aspx" />
     <Content Include="Settings\TestLogin.aspx" />
     <Content Include="Unix\Bc.aspx" />
@@ -925,15 +923,14 @@
     <Content Include="Area23.Master" />
     <Content Include="Crypt\EncodeMaster.master" />
     <Content Include="Gamez\GamesMaster.master" />
-    <Content Include="Crypt\Help.pdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="Crypt\Help.pdf" />
     <Content Include="log\README.MD" />
     <Content Include="libman.json" />
     <None Include="packages.config" />
     <Content Include="res\text\fortune.u8" />
     <Content Include="Qr\QrMaster.master" />
     <None Include="Properties\PublishProfiles\area23.at_publish.pubxml" />
+    <None Include="Properties\PublishProfiles\area23_publish.pubxml" />
     <None Include="Properties\PublishProfiles\mono.area23.at_publish.pubxml" />
     <None Include="Properties\PublishProfiles\mono_area23_publish.pubxml" />
     <Content Include="res\gamez\fruitslotmachine\apple.xcf" />
